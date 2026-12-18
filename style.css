@@ -163,7 +163,7 @@ main.doc + footer.site { border-top: 1px solid var(--line); margin-top: 40px; }
 .about p { font-size: 17px; line-height: 1.65; max-width: 40rem; }
 .about .lead { font-size: 20px; color: inherit; font-weight: 600; margin-top: 8px; }
 .cartoon { margin: 24px 0 28px; }
-.cartoon svg { display: block; width: 100%; height: auto; }
+.cartoon img { display: block; width: 100%; height: auto; border-radius: 22px; }
 .about .tag { margin-top: 28px; color: var(--accent-ink); font-weight: 600; }
 footer.site a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
 footer.site a:hover { color: var(--accent-ink); }
