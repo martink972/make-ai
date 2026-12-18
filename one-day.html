@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Day at a Time – MaKe.ai</title>
+<meta name="description" content="One Day at a Time: a personal training and meal plan that follows your goal and your watch. How to set it up with Health Connect or Apple Health.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%2339FF88' font-family='Consolas,monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap">
+<link rel="stylesheet" href="style.css?v=25">
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a href="./" aria-label="MaKe.ai home">
+    <svg class="logo" viewBox="20 20 180 46" role="img" aria-label="MaKe.ai">
+      <rect x="20.75" y="20.75" width="178.5" height="44.5" rx="22.25" fill="#111" stroke="#2c2c2c" stroke-width="1.5"/>
+      <text x="110" y="51" text-anchor="middle" font-size="23" font-weight="800" fill="#fff" font-family="Consolas,Menlo,monospace">&gt;MaKe<tspan fill="#39FF88">.ai</tspan><tspan class="cur" fill="#39FF88">_</tspan></text>
+    </svg>
+  </a>
+  <nav><a href="./">← All apps</a></nav>
+</div></header>
+
+<main class="doc">
+  <div class="hero">
+    <h1 class="brandlg" aria-label="One Day at a Time">
+      <svg class="dots" viewBox="40 246 24 27" aria-hidden="true"><circle cx="44" cy="270" r="1.5" fill="#C9D3CD"/><circle cx="43" cy="263" r="2" fill="#C9D3CD"/><circle cx="46" cy="256" r="2.5" fill="#C9D3CD"/><circle cx="52" cy="251" r="3" fill="#C9D3CD"/><circle cx="60" cy="250" r="3.6" fill="#1F9D6A"/></svg>
+      <span>One Day <b>at a Time</b></span>
+    </h1>
+    <p class="lead">A personal training and meal plan, built around your goal and adjusted to how your body is doing today. <span class="beta">Alpha</span></p>
+  </div>
+
+  <nav class="ptabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-pane="about" aria-selected="true">About</button>
+    <button role="tab" data-pane="watches" aria-selected="false">Watches</button>
+    <button role="tab" data-pane="setup" aria-selected="false">Set up</button>
+    <button role="tab" data-pane="nowatch" aria-selected="false">No watch</button>
+    <button role="tab" data-pane="try" aria-selected="false">Test the App</button>
+    <button role="tab" data-pane="support" aria-selected="false">Support</button>
+  </nav>
+
+  <section class="pane" id="about" role="tabpanel">
+  <h2>What it is</h2>
+  <p>Tell the app your goal – lose weight, get stronger, run longer or simply better health – and whether you train at the gym or at home. It builds a weekly plan with workouts and meals to match, and keeps it up to date as you go.</p>
+  <div class="grid">
+    <div class="card"><h3>Today</h3><p>Today's workout and meals, ready to follow. Mark the workout as done when you finish.</p></div>
+    <div class="card"><h3>Form Status</h3><p>Sleep, resting heart rate, stress and energy from your watch, summed up in one score.</p></div>
+    <div class="card"><h3>Food</h3><p>A meal plan and a weekly shopping list, using food that is common where you live.</p></div>
+    <div class="card"><h3>Progress</h3><p>Your numbers before you started, next to your numbers now.</p></div>
+  </div>
+  <ul class="facts">
+    <li>Android and iPhone</li>
+    <li>All Languages</li>
+    <li>Metric/Imperial</li>
+    <li>Your data stays on your phone</li>
+  </ul>
+
+  </section>
+
+  <section class="pane" id="watches" role="tabpanel" hidden>
+  <h2>Watches that work</h2>
+  <p>The app doesn't talk to the watch directly. It reads your data from your phone's own health store: <b>Health Connect</b> on Android and <b>Apple Health</b> on iPhone. So any watch whose app shares data with one of these works.</p>
+  <div class="wgrid">
+    <div class="card"><h3>Apple Watch</h3><p>iPhone</p></div>
+    <div class="card"><h3>Garmin</h3><p>Android and iPhone</p></div>
+    <div class="card"><h3>Samsung Galaxy Watch</h3><p>Android</p></div>
+    <div class="card"><h3>Google Pixel Watch</h3><p>Android</p></div>
+    <div class="card"><h3>Fitbit</h3><p>Android and iPhone</p></div>
+    <div class="card"><h3>Polar</h3><p>Android and iPhone</p></div>
+  </div>
+  <div class="note">Other brands, such as Oura, Withings, Amazfit, Suunto or COROS, work too if their app has a setting for Health Connect or Apple Health. Look for it in the watch app's settings.</div>
+
+  <p style="margin-top:18px"><a href="#setup" data-go="setup">How to set it up →</a></p>
+  </section>
+
+  <section class="pane" id="setup" role="tabpanel" hidden>
+  <h2>Set it up</h2>
+  <p class="muted">Two steps: let your watch's app share with the phone's health store, then connect One Day at a Time to it.</p>
+  <div class="tabs" role="tablist" aria-label="Phone">
+    <button role="tab" id="t-android" aria-selected="true" aria-controls="p-android">Android</button>
+    <button role="tab" id="t-ios" aria-selected="false" aria-controls="p-ios">iPhone</button>
+  </div>
+
+  <section id="p-android" data-os="android" role="tabpanel" aria-labelledby="t-android">
+    <ol class="steps">
+      <li><b>Make sure Health Connect is on your phone.</b> It is built in on Android 14 and newer (Settings → Security and privacy → Privacy → Health Connect, or search for "Health Connect" in Settings). On older phones, install it from Google Play.</li>
+      <li><b>Let your watch's app share with Health Connect.</b> Open your watch below for the steps.</li>
+      <li><b>Connect the app.</b> In One Day at a Time, tap <i>Connect</i> on the watch card and allow the data it asks for.</li>
+      <li><b>Get your data.</b> Tap <i>Get data from watch</i>. The app then fetches new data by itself each time you open it.</li>
+    </ol>
+    <details class="watch"><summary>Garmin <small>Garmin Connect app</small></summary><div class="body"><ol>
+      <li>Update Garmin Connect to the newest version.</li>
+      <li>Open Garmin Connect → <i>More</i> → <i>Settings</i> → <i>Connected Apps</i> → <i>Health Connect</i>.</li>
+      <li>Allow the data and tap <i>Allow</i>.</li>
+    </ol><p>Data reaches Health Connect after the watch has synced with Garmin Connect. The menu names can differ slightly by app version.</p></div></details>
+    <details class="watch"><summary>Samsung Galaxy Watch <small>Samsung Health app</small></summary><div class="body"><ol>
+      <li>Open Samsung Health → the ⋮ menu → <i>Settings</i> → <i>Health Connect</i>.</li>
+      <li>Allow the data Samsung Health may share.</li>
+      <li>Turn on <i>Sync with Samsung Cloud</i> in the same settings – sharing needs it.</li>
+    </ol></div></details>
+    <details class="watch"><summary>Google Pixel Watch and Fitbit <small>Google Health app (formerly Fitbit)</small></summary><div class="body"><ol>
+      <li>Open the Google Health app → <i>Connections</i> → <i>Partner apps</i>.</li>
+      <li>Under <i>Settings</i>, tap <i>Manage Health Connect</i> and turn sharing on.</li>
+    </ol></div></details>
+    <details class="watch"><summary>Polar <small>Polar Flow app</small></summary><div class="body"><ol>
+      <li>Open Polar Flow → <i>General settings</i>.</li>
+      <li>Turn on <i>Health Connect</i>, choose the data to share and tap <i>Allow</i>.</li>
+    </ol></div></details>
+    <details class="watch"><summary>Other watches</summary><div class="body"><p style="margin-top:0">Look in your watch app's settings for <i>Health Connect</i> (often under connected apps, partners or integrations) and allow sharing.</p></div></details>
+  </section>
+
+  <section id="p-ios" data-os="ios" role="tabpanel" aria-labelledby="t-ios" hidden>
+    <ol class="steps">
+      <li><b>Apple Health is already on your iPhone.</b> It's the Health app with the heart icon.</li>
+      <li><b>Let your watch's app share with Apple Health.</b> Open your watch below for the steps.</li>
+      <li><b>Connect the app.</b> In One Day at a Time, tap <i>Connect</i> on the watch card and allow the data it asks for.</li>
+      <li><b>Get your data.</b> Tap <i>Get data from watch</i>. The app then fetches new data by itself each time you open it.</li>
+    </ol>
+    <details class="watch"><summary>Apple Watch <small>nothing to set up</small></summary><div class="body"><p style="margin-top:0">An Apple Watch saves everything in Apple Health automatically. Just connect the app (step 3).</p></div></details>
+    <details class="watch"><summary>Garmin <small>Garmin Connect app</small></summary><div class="body"><ol>
+      <li>Open Garmin Connect → <i>More</i> → <i>Settings</i> → <i>Connected Apps</i> → <i>Apple Health</i>.</li>
+      <li>Turn on the data you want to share and tap <i>Allow</i>.</li>
+    </ol><p>Data is sent when the watch syncs with Garmin Connect, so open Garmin Connect now and then. The menu names can differ slightly by app version.</p></div></details>
+    <details class="watch"><summary>Fitbit and Pixel Watch <small>Google Health app</small></summary><div class="body"><ol>
+      <li>Open the Google Health app → your profile → <i>Partner apps</i>.</li>
+      <li>Choose <i>Apple Health</i> and allow sharing.</li>
+    </ol></div></details>
+    <details class="watch"><summary>Polar <small>Polar Flow app</small></summary><div class="body"><ol>
+      <li>Open Polar Flow → <i>More</i> → <i>General settings</i>.</li>
+      <li>Turn on <i>Apple Health</i>, choose the data to share and tap <i>Allow</i>.</li>
+    </ol></div></details>
+    <details class="watch"><summary>Other watches</summary><div class="body"><p style="margin-top:0">Look in your watch app's settings for <i>Apple Health</i> and allow sharing. You can also check in the Health app: your profile → <i>Apps</i>.</p></div></details>
+  </section>
+
+  </section>
+
+  <section class="pane" id="nowatch" role="tabpanel" hidden>
+  <h2>Using it without a watch</h2>
+  <p>A watch is not required. On the first screen, tap <b>Continue without data</b>, fill in a few details about yourself and choose your goal.</p>
+  <div class="grid">
+    <div class="card"><h3>You get</h3><ul class="list yes">
+      <li>The full training plan</li><li>Meal plan and shopping list</li><li>Week view</li><li>Marking workouts as done</li>
+    </ul></div>
+    <div class="card miss"><h3>You miss</h3><ul class="list no">
+      <li>Form Status</li><li>Sleep, pulse, steps, stress and energy under Progress</li><li>A plan that adjusts to how you slept and recovered</li>
+    </ul></div>
+  </div>
+  <p class="small" style="margin-top:18px">You can connect a watch later from the app's settings.</p>
+  </section>
+
+  <section class="pane" id="try" role="tabpanel" hidden>
+  <h2>Test the App</h2>
+  <p class="muted">A working copy of the app, as it looks on an ordinary day 45 days into a plan. All the numbers are made up, and nothing you do here is saved – reload to start over.</p>
+  <p class="small" style="text-align:center;margin:18px 0 0"><a href="demo/?lang=en" target="_blank" rel="noopener">Open the demo full screen ↗</a></p>
+  <div class="phone" style="margin-top:14px"><div class="scr"><iframe id="demo-frame" title="One Day at a Time – demo" data-src="demo/?lang=en"></iframe></div></div>
+  <p class="small demo-note">This is a simulated demo. It shows a made-up person who has used the app for 45 days. Nothing you do here is saved.</p>
+  </section>
+
+  <section class="pane" id="support" role="tabpanel" hidden>
+  <h2>Support</h2>
+  <p class="muted">Answers to the most common questions. Didn't find yours? <a href="bug-report.html">Submit a bug report</a>.</p>
+  <details class="watch"><summary>The app shows no data from my watch</summary><div class="body"><ol>
+    <li>Open your watch's own app and let the watch sync with it first.</li>
+    <li>Check that the watch app shares with Health Connect (Android) or Apple Health (iPhone) – see <a href="#setup" data-go="setup">Set up</a>.</li>
+    <li>In One Day at a Time, tap <i>Get data from watch</i>.</li>
+  </ol></div></details>
+  <details class="watch"><summary>Some numbers are missing, e.g. sleep or heart rate</summary><div class="body">
+    <p style="margin-top:0">The app only sees what it is allowed to read. On Android: Settings → Health Connect → App permissions → One Day at a Time → <i>Allow all</i>. On iPhone: Health app → your profile → <i>Apps</i> → One Day at a Time → turn on all. Some watches don't share every kind of data.</p>
+  </div></details>
+  <details class="watch"><summary>Stress and energy say «estimated»</summary><div class="body">
+    <p style="margin-top:0">Your watch doesn't share stress and energy, so the app works them out from your heart rate and sleep. For that it needs heart-rate data: allow the app to read heart rate, and turn on heart-rate sharing in your watch app.</p>
+  </div></details>
+  <details class="watch"><summary>Form Status or Progress is empty</summary><div class="body">
+    <p style="margin-top:0">These need data from a watch. Without a watch they stay empty – the plan itself works fine. With a watch, give it a few days: the numbers are averages over the last 7 days.</p>
+  </div></details>
+  <details class="watch"><summary>Today's steps look too low</summary><div class="body">
+    <p style="margin-top:0">Today isn't over yet, so the app shows the average of the last 7 whole days instead. Today's steps count from tomorrow.</p>
+  </div></details>
+  <details class="watch"><summary>I want to change my goal or my workouts</summary><div class="body">
+    <p style="margin-top:0">Tap <i>Change goal</i> on the Today tab. The app makes a new plan from your new goal, gym or home, and your latest weight.</p>
+  </div></details>
+  <details class="watch"><summary>There is food in my plan I don't eat</summary><div class="body">
+    <p style="margin-top:0">Open settings (the cogwheel) and choose the food you don't eat. The meal plan and the shopping list are made again without it.</p>
+  </div></details>
+  <details class="watch"><summary>The food isn't from my country, or the language is wrong</summary><div class="body">
+    <p style="margin-top:0">The food follows where you are (your phone's time zone), and the language follows your phone's language. Check both in your phone's settings, then open the app again.</p>
+  </div></details>
+  <details class="watch"><summary>I don't get reminders</summary><div class="body">
+    <p style="margin-top:0">Turn reminders on in the app's settings and allow notifications for the app in your phone's settings. On Android, also allow <i>Alarms &amp; reminders</i> so they come on time.</p>
+  </div></details>
+  <details class="watch"><summary>Where is my data stored?</summary><div class="body">
+    <p style="margin-top:0">Only on your phone. There is no account and nothing is sent to us. If you delete the app, your plan and history are deleted too.</p>
+  </div></details>
+  <p style="margin-top:22px"><a class="btn-out" href="bug-report.html">Submit a bug report →</a></p>
+  </section>
+</main>
+
+<footer class="site"><a href="about.html">About</a><br>© 2026 MaKe.ai</footer>
+
+<script>
+  // Android / iPhone switch; opens on the reader's own phone type
+  const tabs = document.querySelectorAll('.tabs button');
+  const show = (os) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + os)));
+    document.querySelectorAll('[data-os]').forEach((p) => { p.hidden = p.dataset.os !== os; });
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => show(b.id.slice(2))));
+  if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) show('ios');
+
+  // page sections as tabs; the address (#setup …) remembers the tab, so a link can open one directly
+  const panes = [...document.querySelectorAll('.pane')], ptabs = document.querySelectorAll('.ptabs button');
+  const open = (id, push) => {
+    if (!panes.some((p) => p.id === id)) id = 'about';
+    panes.forEach((p) => { p.hidden = p.id !== id; });
+    ptabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pane === id)));
+    const fr = document.getElementById('demo-frame');
+    if (id === 'try' && fr && !fr.getAttribute('src')) fr.src = fr.dataset.src; // the demo loads only when its tab is opened
+    if (id === 'try') fitDemo();
+    if (push) history.replaceState(null, '', id === 'about' ? location.pathname : '#' + id);
+  };
+  ptabs.forEach((b) => b.addEventListener('click', () => open(b.dataset.pane, true)));
+  document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.go, true); }));
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+  // the demo phone: the app's 430-wide screen scaled to the frame
+  function fitDemo() { const s = document.querySelector('.phone .scr'); if (s && s.clientWidth) s.style.setProperty('--s', (s.clientWidth / 430).toFixed(4)); }
+  addEventListener('resize', fitDemo);
+  open(location.hash.slice(1));
+</script>
+</body>
+</html>

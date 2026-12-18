@@ -1,0 +1,276 @@
+﻿Øvelsene i «Én dag om gangen»
+
+Alle 53 styrkeøvelsene i appen, med nummer, navn, muskler, hvor den gjøres og hvordan den utføres.
+Laget for å lage én illustrasjon per øvelse.
+
+Forslag til tekst i ChatGPT (bytt ut navn og beskrivelse):
+
+  Lag en enkel, ren illustrasjon av treningsøvelsen «NAVN»: BESKRIVELSE. Én person i nøytrale treningsklær, sett fra siden,
+  hvit bakgrunn, flat og vennlig stil, samme stil på alle bildene. Vis start- og sluttposisjon side om side. Ingen tekst i bildet.
+
+Gi bildet filnavnet ovelse-NR.png (for eksempel ovelse-01.png), så er det lett å koble til riktig øvelse i appen.
+
+01. Knebøy til stol
+   Muskler: Lår, sete
+   Hvor: Hjemme
+   Slik gjør du den: Sett deg bakover mot stolen, reis deg med vekten på hælene.
+
+02. Knebøy
+   Muskler: Lår, sete
+   Hvor: Hjemme
+   Slik gjør du den: Knærne peker samme vei som tærne, brystet opp.
+
+03. Knebøy med manual foran brystet
+   Muskler: Lår, sete
+   Hvor: Treningssenter
+   Slik gjør du den: Hold vekten inntil brystet og sitt rett ned.
+
+04. Knebøy med stang
+   Muskler: Lår, sete, rygg
+   Hvor: Treningssenter
+   Slik gjør du den: Stram magen før du går ned, og press deg opp med hele foten.
+
+05. Beinpress
+   Muskler: Lår, sete
+   Hvor: Treningssenter
+   Slik gjør du den: Ikke lås knærne helt i toppen.
+
+06. Utfall bakover
+   Muskler: Lår, sete
+   Hvor: Hjemme
+   Slik gjør du den: Gå et langt steg bakover, senk bakre kne rolig.
+
+07. Utfall på stedet
+   Muskler: Lår, sete
+   Hvor: Hjemme og treningssenter
+   Slik gjør du den: Ett bein foran og ett bak. Senk bakre kne rett ned og reis deg, overkroppen rett.
+
+08. Utfall med bakre fot på benk
+   Muskler: Lår, sete
+   Hvor: Hjemme og treningssenter
+   Slik gjør du den: Bakre fot på en benk eller stol, vekten på fremre hæl.
+
+09. Gå opp på et trappetrinn
+   Muskler: Lår, sete
+   Hvor: Hjemme
+   Slik gjør du den: Trå hele foten opp på trinnet og press opp.
+
+10. Hofteløft
+   Muskler: Sete, baklår
+   Hvor: Hjemme
+   Slik gjør du den: Ligg på ryggen med bøyde knær. Klem setet og løft hoften til kroppen er rett.
+
+11. Hofteløft med skuldrene på benk
+   Muskler: Sete
+   Hvor: Treningssenter
+   Slik gjør du den: Skuldrene mot benken, vekten over hoften. Klem setet og løft hoften, haken inn.
+
+12. Markløft med manualer
+   Muskler: Baklår, sete, rygg
+   Hvor: Treningssenter
+   Slik gjør du den: Litt bøy i knærne. Skyv hoften bakover med rett rygg, vektene tett inntil beina.
+
+13. Markløft
+   Muskler: Hele baksiden
+   Hvor: Treningssenter
+   Slik gjør du den: Rett rygg og stram mage. Løft stangen tett inntil beina ved å strekke hofte og knær.
+
+14. Baklår i maskin
+   Muskler: Baklår
+   Hvor: Treningssenter
+   Slik gjør du den: Bøy knærne og trekk puta mot setet. Rolig tilbake, ikke løft hoften.
+
+15. Opp på tærne
+   Muskler: Legg
+   Hvor: Hjemme og treningssenter
+   Slik gjør du den: Helt opp på tærne, rolig ned. Hold i en vegg.
+
+16. Beinløft liggende på siden
+   Muskler: Sete (side)
+   Hvor: Hjemme
+   Slik gjør du den: Hoften rett, løft beinet litt bakover.
+
+17. Armhevinger mot vegg
+   Muskler: Bryst, armer
+   Hvor: Hjemme
+   Slik gjør du den: Kroppen rett som en planke, brystet mot veggen.
+
+18. Armhevinger på kne
+   Muskler: Bryst, armer
+   Hvor: Hjemme
+   Slik gjør du den: Albuene litt ut fra kroppen, ikke rett ut til siden.
+
+19. Armhevinger
+   Muskler: Bryst, armer, mage
+   Hvor: Hjemme
+   Slik gjør du den: Stram mage og sete, brystet nesten ned.
+
+20. Benkpress med manualer
+   Muskler: Bryst
+   Hvor: Treningssenter
+   Slik gjør du den: Føttene i gulvet, senk kontrollert til brysthøyde.
+
+21. Benkpress med stang
+   Muskler: Bryst
+   Hvor: Treningssenter
+   Slik gjør du den: Skulderbladene sammen, stangen ned til nedre del av brystet.
+
+22. Brystpress i maskin
+   Muskler: Bryst
+   Hvor: Treningssenter
+   Slik gjør du den: Press ut uten å låse albuene.
+
+23. Skulderpress med manualer
+   Muskler: Skuldre
+   Hvor: Treningssenter
+   Slik gjør du den: Sitt med støtte for ryggen, press rett opp.
+
+24. Armhevinger med hoften høyt
+   Muskler: Skuldre
+   Hvor: Hjemme
+   Slik gjør du den: Hoften høyt, hodet ned mot gulvet mellom hendene.
+
+25. Løft armene ut til siden
+   Muskler: Skuldre
+   Hvor: Hjemme og treningssenter
+   Slik gjør du den: Løft til skulderhøyde med små vekter (hjemme: vannflasker).
+
+26. Bøy armene med vekter
+   Muskler: Armer
+   Hvor: Hjemme og treningssenter
+   Slik gjør du den: Albuene inntil kroppen, løft vektene mot skuldrene (hjemme: vannflasker).
+
+27. Armstrekk med hendene på stol
+   Muskler: Armer
+   Hvor: Hjemme
+   Slik gjør du den: Sitt på stolkanten med hendene ved hoften. Senk deg litt ned ved å bøye armene, press opp igjen. Albuene bakover.
+
+28. Armstrekk i kabelmaskin
+   Muskler: Armer
+   Hvor: Treningssenter
+   Slik gjør du den: Hold håndtaket foran deg, albuene inntil kroppen. Press ned til armene er strake.
+
+29. Nedtrekk
+   Muskler: Øvre rygg
+   Hvor: Treningssenter
+   Slik gjør du den: Trekk stangen ned til brystet, skuldrene ned.
+
+30. Sittende roing i maskin
+   Muskler: Midtre rygg
+   Hvor: Treningssenter
+   Slik gjør du den: Brystet fram, trekk albuene bakover.
+
+31. Roing med manual, én arm
+   Muskler: Rygg
+   Hvor: Treningssenter
+   Slik gjør du den: Hånd og kne på benken, trekk mot hoften.
+
+32. Trekk deg opp i stang
+   Muskler: Rygg, armer
+   Hvor: Treningssenter
+   Slik gjør du den: Heng i stanga og trekk deg opp med brystet mot stanga. Bruk maskin eller strikk som hjelp om du trenger.
+
+33. Roing under et bord
+   Muskler: Rygg
+   Hvor: Hjemme
+   Slik gjør du den: Ligg under et solid bord og trekk brystet mot kanten.
+
+34. Roing med håndkle
+   Muskler: Rygg
+   Hvor: Hjemme
+   Slik gjør du den: Trekk i et håndkle rundt et dørhåndtak, klem skulderbladene sammen.
+
+35. Ryggløft på gulvet
+   Muskler: Korsrygg
+   Hvor: Hjemme
+   Slik gjør du den: Ligg på magen. Løft armer og bein litt, se ned i gulvet.
+
+36. Trekk tauet mot ansiktet
+   Muskler: Bakre skulder
+   Hvor: Treningssenter
+   Slik gjør du den: Bruk tauet i kabelmaskinen. Trekk mot ansiktet med albuene høyt.
+
+37. Planke på knærne
+   Muskler: Mage
+   Hvor: Hjemme
+   Slik gjør du den: Rett linje fra kne til hode, pust rolig.
+
+38. Planke
+   Muskler: Mage
+   Hvor: Hjemme
+   Slik gjør du den: Stram sete og mage, ikke la hoften synke.
+
+39. Sideplanke
+   Muskler: Mage (side)
+   Hvor: Hjemme
+   Slik gjør du den: Ligg på siden på albuen. Hoften høyt, kroppen i rett linje.
+
+40. Arm og bein ut på alle fire
+   Muskler: Mage, rygg
+   Hvor: Hjemme
+   Slik gjør du den: Stå på hender og knær. Strekk ut én arm og motsatt bein uten å vri hoften. Bytt side.
+
+41. Arm og bein ut på ryggen
+   Muskler: Mage
+   Hvor: Hjemme
+   Slik gjør du den: Ligg på ryggen med armene og knærne i været. Senk motsatt arm og bein sakte mot gulvet. Korsryggen inn mot gulvet hele tiden.
+
+42. Press fram uten å vri deg
+   Muskler: Mage
+   Hvor: Treningssenter
+   Slik gjør du den: Stå med siden mot kabelmaskinen, håndtaket ved brystet. Press armene rett fram og tilbake, ikke la kroppen vri seg. Bytt side.
+
+43. Gå med tunge vekter i hendene
+   Muskler: Grep, mage, hele kroppen
+   Hvor: Treningssenter
+   Slik gjør du den: Høy holdning, korte raske steg.
+
+44. Stå på ett bein
+   Muskler: Balanse
+   Hvor: Hjemme
+   Slik gjør du den: Hold i en stol om du trenger, se framover.
+
+45. Gå hæl mot tå
+   Muskler: Balanse
+   Hvor: Hjemme
+   Slik gjør du den: Sett hælen rett foran tærne. Gå langs en vegg.
+
+46. Reis deg fra stol
+   Muskler: Lår, balanse
+   Hvor: Hjemme
+   Slik gjør du den: Reis deg uten å bruke armene hvis du kan.
+
+47. Langt steg med armene opp
+   Muskler: Hofte
+   Hvor: Hjemme
+   Slik gjør du den: Ta et langt steg fram, senk bakre kne litt og strekk armene opp. Kjenn strekk foran i hoften.
+
+48. Rund og svai rygg på alle fire
+   Muskler: Rygg
+   Hvor: Hjemme
+   Slik gjør du den: Stå på hender og knær. Rund ryggen opp, og svai den så rolig ned.
+
+49. Armsirkler
+   Muskler: Skuldre
+   Hvor: Hjemme
+   Slik gjør du den: Rolige, store sirkler.
+
+50. Kneløft og hælspark
+   Muskler: Oppvarming
+   Hvor: Hjemme
+   Slik gjør du den: Jogg på stedet: løft knærne høyt, så spark hælene mot setet. Lett og rytmisk.
+
+51. Knebøy med hopp
+   Muskler: Lår
+   Hvor: Hjemme
+   Slik gjør du den: Land mykt med bøyde knær.
+
+52. Ned på gulvet og opp igjen
+   Muskler: Hele kroppen
+   Hvor: Hjemme
+   Slik gjør du den: Sett hendene i gulvet, gå eller hopp beina bakover til planke, så tilbake og reis deg.
+
+53. Beinløft på alle fire
+   Muskler: Sete
+   Hvor: Hjemme
+   Slik gjør du den: Stå på hender og knær, løft ett bein bakover med bøyd kne.

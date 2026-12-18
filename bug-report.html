@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit Bug Report – One Day at a Time – MaKe.ai</title>
+<meta name="description" content="Report a bug in One Day at a Time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%2339FF88' font-family='Consolas,monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=27">
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a href="./" aria-label="MaKe.ai home">
+    <svg class="logo" viewBox="20 20 180 46" role="img" aria-label="MaKe.ai">
+      <rect x="20.75" y="20.75" width="178.5" height="44.5" rx="22.25" fill="#111" stroke="#2c2c2c" stroke-width="1.5"/>
+      <text x="110" y="51" text-anchor="middle" font-size="23" font-weight="800" fill="#fff" font-family="Consolas,Menlo,monospace">&gt;MaKe<tspan fill="#39FF88">.ai</tspan><tspan class="cur" fill="#39FF88">_</tspan></text>
+    </svg>
+  </a>
+  <nav><a href="one-day.html#support">← Support</a></nav>
+</div></header>
+
+<main class="doc">
+  <p class="kicker">One Day at a Time</p>
+  <h1>Submit Bug Report</h1>
+  <p class="lead">Something not working as it should? Tell us what happened, and we'll look into it.</p>
+
+  <form class="form" id="bug">
+    <div class="two">
+      <label>Your email <small>so we can reply</small><input type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Phone<select name="phone"><option>Android</option><option>iPhone</option></select></label>
+    </div>
+    <div class="two">
+      <label>App version <small>top right in the app, e.g. Alpha 0.2.115</small><input type="text" name="version" placeholder="Alpha 0.2.115"></label>
+      <label>Watch <small>if any</small><input type="text" name="watch" placeholder="e.g. Garmin Forerunner 265"></label>
+    </div>
+    <label>What happened?<textarea name="what" placeholder="Describe the problem"></textarea></label>
+    <label>How can we see it ourselves? <small>the steps, one by one</small><textarea name="steps" placeholder="1. Open the app&#10;2. Tap …&#10;3. …"></textarea></label>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="send" type="submit">Send Report</button>
+    <p class="small" id="bug-note" style="margin:0" aria-live="polite">Your report goes straight to our bug inbox.</p>
+  </form>
+</main>
+
+<footer class="site"><a href="about.html">About</a><br>© 2026 MaKe.ai</footer>
+<script>
+// Reports go through Web3Forms to MaKe.ai's bug inbox (the key only lets forms send to that inbox; it is public by design).
+(function () {
+  // a clear «sent» popup in the middle of the screen for a few seconds
+  function sent() {
+    var el = document.createElement('div'); el.className = 'bugok'; el.setAttribute('role', 'status');
+    el.innerHTML = '<div><span class="bk">✓</span><b>Report sent</b><small>Thanks! We\'ll look at it as soon as we can.</small></div>';
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    setTimeout(function () { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 400); }, 3500);
+  }  var f = document.getElementById('bug'), note = document.getElementById('bug-note'), btn = f.querySelector('.send');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { return (f.elements[n].value || '').trim(); };
+    if (!v('what')) { note.textContent = 'Please describe what happened.'; f.elements.what.focus(); return; }
+    if (v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) { note.textContent = 'That email address doesn\'t look right.'; return; }
+    btn.disabled = true; note.textContent = 'Sending …';
+    var body = { access_key: 'ce016af4-ceb6-48e1-a037-15af1e7e563d', subject: 'Bug report from the website – ' + (v('version') || 'version not given'),
+      from_name: 'MaKe.ai website', botcheck: f.elements.botcheck.checked, 'What happened': v('what'), 'Steps': v('steps') || '–',
+      'From': 'Website (bug-report.html)', 'Phone': v('phone'), 'App version': v('version') || '–', 'Watch': v('watch') || '–' };
+    if (v('email')) { body.email = v('email'); body.replyto = v('email'); }
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message); }); })
+      .then(function () { f.reset(); note.textContent = 'Thanks! Your report has been sent.'; sent(); })
+      .catch(function () { note.textContent = 'Couldn\'t send right now. Check your connection and try again.'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

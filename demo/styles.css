@@ -1,0 +1,981 @@
+:root{--ink:#1F2421;--mut:#7A817D;--faint:#9AA19D;--line:#F0F2F0;--line2:#E6E9E7;--g:#1D9E75;--g2:#0F6E56;--gl:#F2FAF6;--gm:#9FE1CB}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4rem}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+.ver{font-size:12px;color:var(--faint)}
+.screen{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{font-size:clamp(34px,6vw,52px);font-weight:600;line-height:1.05;letter-spacing:-.035em;margin:0 0 1.25rem}
+.g{color:var(--g)}
+.h2{font-size:30px;font-weight:600;letter-spacing:-.025em;margin:0 0 .4rem}
+.lead{font-size:16px;line-height:1.6;color:var(--mut);margin:0 0 2.25rem;max-width:440px}
+.cap{font-size:11px;letter-spacing:.12em;color:var(--faint);margin:0 0 1rem}
+.go{display:inline-block;background:var(--g);color:#fff;border:none;padding:13px 28px;border-radius:999px;font:500 15px 'Manrope',sans-serif;cursor:pointer;transition:background .2s}
+.go:hover{background:var(--g2)}
+.link{background:none;border:none;color:var(--mut);font:500 14px 'Manrope',sans-serif;cursor:pointer;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.link:hover{color:var(--ink)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#F5F7F6;margin-top:.25rem}
+.tab{border:none;background:transparent;padding:9px 18px;border-radius:999px;font:500 14px 'Manrope',sans-serif;color:var(--mut);cursor:pointer}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tab small{font-size:11px;color:var(--g);margin-left:4px}
+.steps{margin:1.5rem 0 0;padding-left:1.2rem;color:var(--mut);font-size:14px;line-height:1.9}
+.steps a{color:var(--g2);font-weight:500}
+.garmin{padding-bottom:1.5rem;margin-bottom:1rem;border-bottom:1px solid var(--line)}
+.ghost{display:inline-block;padding:11px 24px;border-radius:999px;border:1px solid var(--line2);font:500 14px 'Manrope',sans-serif;color:var(--ink);transition:.2s}
+.drop:hover .ghost{border-color:var(--gm)}
+.gline{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;margin:0}
+.gdot{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--gl)}
+.mini{font:500 14px 'Manrope',sans-serif;color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:9px 14px;background:#fff}
+.drop{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:1.5rem;margin:0 -1.5rem;border:1.5px dashed transparent;border-radius:20px;transition:.2s;cursor:pointer}
+.drop.over{border-color:var(--gm);background:var(--gl)}
+.drop input{display:none}
+.hint{font-size:13px;color:var(--faint)}
+.status{font-size:14px;color:var(--mut);min-height:1.4em;margin:1rem 0}
+.status.bad{color:#A32D2D}
+.stats,.nums{display:flex;gap:2.5rem;flex-wrap:wrap;margin:1.5rem 0 2rem}
+.k{font-size:12px;color:var(--faint);margin:0 0 2px}
+.n{font-size:28px;font-weight:500;letter-spacing:-.02em;margin:0}
+.n small{font-size:13px;color:var(--faint);font-weight:400;margin-left:3px}
+.actions{display:flex;gap:16px;align-items:center;margin-top:2rem;flex-wrap:wrap}
+.help{margin-top:4rem;border-top:1px solid var(--line);padding-top:1.25rem;font-size:14px;color:var(--mut);line-height:1.6}
+.help summary{cursor:pointer;color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:1.75rem 0 2.25rem}
+.chip{padding:9px 18px;border-radius:999px;font:500 14px 'Manrope',sans-serif;border:1px solid var(--line2);color:#5B625E;background:#fff;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--gm)}
+.chip.on{border-color:var(--g);color:var(--g2);background:var(--gl)}
+.sentence{font-size:22px;letter-spacing:-.015em;color:var(--faint);line-height:1.8;margin:0}
+.sentence input,.sentence select{font:600 22px 'Manrope',sans-serif;color:var(--ink);border:none;border-bottom:1.5px solid var(--g);background:transparent;padding:0 2px;outline:none;letter-spacing:-.015em}
+.sentence input[type=number]{width:3.2ch}
+.sentence input[type=date]{font-size:20px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.fields label{font-size:12px;color:var(--faint);display:flex;flex-direction:column;gap:6px}
+.fields input,.fields select{font:500 16px 'Manrope',sans-serif;color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:#fff;outline:none}
+.fields input:focus,.fields select:focus{border-color:var(--g)}
+.err{color:#A32D2D;font-size:13px;min-height:1.2em;margin:1rem 0 0}
+.center{display:flex;flex-direction:column;align-items:center;padding-top:5rem}
+.pulse{animation:p 1.4s ease-in-out infinite}
+@keyframes p{50%{transform:scale(1.08);opacity:.7}}
+.today{display:grid;grid-template-columns:170px minmax(0,1fr);gap:3rem;align-items:center}
+@container app (max-width:600px){.today{grid-template-columns:1fr;gap:1.5rem}}
+.ring{width:170px;height:170px}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:5}
+.ring-fg{fill:none;stroke:var(--g);stroke-width:5;stroke-linecap:round;stroke-dasharray:0 478;transition:stroke-dasharray 1s ease}
+.ring-n{font:600 36px 'Manrope',sans-serif;letter-spacing:-1px;fill:var(--ink)}
+.ring-l{font:400 12px 'Manrope',sans-serif;fill:var(--faint)}
+.rows{margin-top:3rem}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .t{font-size:18px;font-weight:500;margin:0}
+.row .d{font-size:14px;color:var(--mut);margin:2px 0 0}
+.row .r{font-size:14px;color:var(--faint);white-space:nowrap}
+.weekbar{display:flex;gap:6px;margin-bottom:1rem}
+.weekbar div{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.dev{position:fixed;top:12px;right:12px;z-index:40;width:300px;max-height:calc(100% - 24px);overflow:auto;background:#101614;color:#dfe9e4;border-radius:14px;font-size:12px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.dev.min{width:auto}
+.dev .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;font-weight:700;letter-spacing:.06em;font-size:11px;color:#7ee2b4}
+.dev .db{padding:0 12px 12px}
+.dev h5{margin:.7rem 0 .2rem;font-size:11px;letter-spacing:.06em;color:#9fb3aa}
+.dev p{margin:.1rem 0}.dev b{color:#fff;font-weight:600}
+.dev .ok{color:#7ee2b4}.dev .warn{color:#f0c36a}
+@media (max-width:699px){.dev{width:auto;left:12px;top:auto;bottom:12px;max-height:50vh}}
+.hc{display:flex;flex-direction:column}
+.hi{display:flex;gap:12px;padding:.85rem 0;border-top:1px solid var(--line)}
+.hd{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px}
+.hd.g{background:#2BB58A}.hd.y{background:#E8B931}.hd.r{background:#E06A4E}
+.hi .t{font-size:15px;font-weight:600;margin:0}
+.hi .hv{font-weight:500;color:var(--mut);margin-left:6px}
+.hi .d{font-size:14px;color:var(--ink);margin:2px 0 0;line-height:1.45}
+.hi .tr{font-size:12px;margin:4px 0 0;color:var(--faint)}
+.hi .tr.up{color:#1F9D6E}.hi .tr.down{color:#C2553A}
+.htop{padding-left:1.2rem;margin:.3rem 0 0}.htop li{font-size:14px;margin:.35rem 0;line-height:1.45}
+button.ver{background:none;border:0;font:inherit;cursor:pointer;padding:4px 6px;border-radius:8px}
+button.ver:hover{background:#F5FAF7;color:var(--g2)}
+.log li ul{margin:.15rem 0 .2rem;padding-left:1rem}
+.log li li{font-size:13px;color:var(--mut)}
+.log details{border-bottom:1px solid var(--line,#ECEFEE);padding:.15rem 0 .55rem}
+.log summary{list-style:none;cursor:pointer;position:relative;padding-right:22px}
+.log summary::-webkit-details-marker{display:none}
+.log summary::after{content:'';position:absolute;right:4px;top:1.15rem;width:7px;height:7px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg);transition:transform .15s}
+.log details[open]>summary::after{transform:rotate(-135deg);top:1.35rem}
+.log .lsum{margin:0;font-size:13px;line-height:1.4;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log details[open] .lsum{display:none}
+.log details>ul{margin-top:.35rem}
+.log h4{margin:.85rem 0 .2rem}
+.log h4 span{font-weight:500;color:var(--faint);margin-left:8px;letter-spacing:0;white-space:nowrap;display:inline-block}
+.log ul{margin:0;padding-left:1.1rem}
+.log li{font-size:14px;line-height:1.5;margin:.25rem 0;color:var(--ink)}
+.banner{background:var(--gs,#EEF6F1);border-radius:18px;padding:16px 20px;margin:0 0 1.6rem}
+.banner .btop{display:flex;justify-content:space-between;align-items:center}
+.banner .btop .link{font-size:13px}
+.bbar{height:10px;background:#fff;border-radius:99px;margin:14px 0 6px;overflow:hidden}
+.bbar i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .6s}
+.bp{font-size:12px;color:#5b6b63;margin:0}
+.bw{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bw input{width:170px;border:1px solid #d6e4dc;border-radius:12px;padding:9px 12px;font:inherit;background:#fff}
+.bw .go{padding:9px 18px;font-size:14px}
+.banner .bk{font-size:11px;letter-spacing:.08em;color:var(--g2);font-weight:700;margin:0 0 4px}
+.banner .bg{font-size:18px;font-weight:700;margin:0 0 12px;color:var(--ink)}
+.banner .bs{display:flex;flex-wrap:wrap;gap:8px 22px}
+.banner .bs div{font-size:13px;color:#5b6b63}
+.banner .bs b{display:block;font-size:17px;color:var(--ink);font-weight:700}
+.weekbar .done{background:var(--g)}
+.weekbar .now{background:var(--gm)}
+.weekbar .now.done{background:var(--g)}
+.weekbar .missed{background:#F3D9D3}
+.ok{color:var(--g);font-weight:600;margin-right:6px}
+.miss{font-size:12px;color:#A35A3D;background:#FBEFEA;border-radius:999px;padding:3px 10px;margin-right:8px}
+.mark{margin-top:2rem;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.go.done{background:#fff;color:var(--g2);border:1.5px solid var(--g)}
+.wk-h,.wk-r{display:grid;grid-template-columns:3.2em 1fr 1fr;gap:0 18px;align-items:stretch}
+.wk-h{font-size:11px;letter-spacing:.08em;color:var(--faint);font-weight:600;padding:1rem 0 .5rem}
+.wk-r{border-top:1px solid var(--line)}
+.wk-r .day{padding:.9rem 0}
+.wk-r.now .day{color:var(--g2);font-weight:700}
+.wk-c{display:flex;justify-content:space-between;gap:10px;padding:.9rem .6rem;border-radius:12px}
+.wk-c.click{cursor:pointer}
+.wk-c.click:hover{background:#F5FAF7}
+.wk-c .t{font-size:15px;font-weight:500;margin:0}
+.wk-c .d{font-size:13px;color:var(--mut);margin:2px 0 0}
+.wk-c .r{font-size:14px;color:var(--faint);white-space:nowrap;display:flex;align-items:flex-start}
+@container app (max-width:640px){.wk-h,.wk-r{grid-template-columns:2.6em 1fr 1fr;gap:0 8px}.wk-c{padding:.8rem .3rem}}
+.week .row{padding:.85rem 0}
+.week .row .t{font-size:15px}
+.day{display:inline-block;width:3.2em;color:var(--faint);font-weight:500}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--line2)}
+.dot.rolig{background:var(--gm)}.dot.middels{background:var(--g)}.dot.hard{background:var(--g2)}
+.macro{display:flex;gap:2.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.list{list-style:none;padding:0;margin:0 0 1.5rem}
+.list li{padding:.6rem 0;border-top:1px solid var(--line);font-size:15px}
+.list.soft li{color:var(--mut);font-size:14px}
+.btn{background:#fff;cursor:pointer}
+.click{cursor:pointer;transition:background .15s}
+.click:hover{background:#FAFBFA}
+.click .chev{color:var(--faint);margin-left:10px;font-size:18px;line-height:1}
+.list li.click{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.list li .sub{display:block;font-size:13px;color:var(--faint);margin-top:2px}
+.overlay{position:fixed;inset:0;background:rgba(20,28,24,.28);display:flex;align-items:flex-start;justify-content:center;padding:4vh 1rem;overflow-y:auto;z-index:10;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.card{position:relative;background:#fff;border-radius:24px;max-width:620px;width:100%;padding:2.25rem 2.25rem 2rem;box-shadow:0 20px 60px rgba(0,0,0,.12);animation:in .25s ease}
+@container app (max-width:600px){.card{padding:1.75rem 1.25rem;border-radius:20px}}
+.x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:#F5F7F6;color:var(--mut);font-size:15px;cursor:pointer}
+.x:hover{background:var(--line2);color:var(--ink)}
+.card h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 .35rem;padding-right:2.5rem}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px;margin:.75rem 0 1.5rem}
+.pill{font-size:12px;padding:5px 12px;border-radius:999px;background:#F5F7F6;color:var(--mut)}
+.pill.g{background:var(--gl);color:var(--g2)}
+.card h4{font-size:11px;letter-spacing:.12em;color:var(--faint);font-weight:500;margin:1.75rem 0 .6rem}
+.card ul,.card ol{margin:0;padding-left:1.2rem;line-height:1.7;font-size:15px}
+.card ol li{margin-bottom:.4rem}
+.exs{display:flex;flex-direction:column;gap:10px}
+.exr{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.exr .t{font-size:16px;font-weight:600;margin:0 0 .4rem}
+.exr .how{font-size:14px;color:var(--mut);margin:.5rem 0 0;line-height:1.55}
+.ing{list-style:none;padding:0!important}
+.ing li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.ing li span:last-child{color:var(--mut);white-space:nowrap}
+.shop label{display:flex;align-items:center;gap:12px;padding:.6rem 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.shop label .amt{margin-left:auto;color:var(--faint);font-size:14px;white-space:nowrap}
+.shop input{width:18px;height:18px;accent-color:var(--g)}
+.shop label.done span:first-of-type{text-decoration:line-through;color:var(--faint)}
+.foot{font-size:12px;color:var(--faint);margin-top:2.5rem}
+
+/* ---- phone frame: the app always shows as a phone on a PC; on a real phone the frame disappears ---- */
+.appview{container:app/inline-size}
+.vp{position:relative}
+.notch{display:none}
+@media (min-width:700px){
+  html,body{height:100%;overflow:hidden}
+  body{background:#E9EEEB;display:flex;align-items:center;justify-content:center}
+  .device{flex:none;position:relative;width:458px;height:960px;padding:14px;border-radius:56px;background:#111;
+    box-shadow:0 0 0 2px #2b2b2b,0 30px 60px rgba(0,0,0,.25);transform:scale(var(--fit,1));transform-origin:center}
+  .notch{display:block;position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#111;border-radius:0 0 18px 18px;z-index:60}
+  .vp{height:100%;border-radius:42px;overflow:hidden;background:#fff;transform:translateZ(0)} /* fixed cards/DevCard stay inside the phone */
+  .appview{height:100%;overflow-y:auto;scrollbar-width:none}
+  .appview::-webkit-scrollbar{display:none}
+  .appview .wrap{padding-top:36px}
+  .overlay{position:absolute;padding:40px .75rem 1rem}
+  .dev{top:16px;right:16px;width:320px;max-height:calc(100vh - 32px)}
+}
+/* ---- data page and goal page: tidy cards (0.1.18) ---- */
+.garmin{border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:20px;padding:1.1rem 1.2rem 1rem;margin:0 0 1rem;background:#fff}
+.garmin .status{margin:.75rem 0 0;font-size:13px}
+.garmin .status:empty{display:none}
+.gsync{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:1rem}
+.gper{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--faint)}
+.glinks{display:flex;justify-content:space-between;margin-top:.6rem;border-top:1px solid var(--line);padding-top:.4rem}
+.glinks .link{font-size:13px;padding:6px 0}
+.drop{margin:0 0 1rem;padding:1rem 1.2rem;border:1.5px dashed var(--line2);background:#FAFCFB;justify-content:space-between;flex-wrap:nowrap}
+.dropt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.drop .ghost{flex:none;white-space:nowrap;padding:9px 18px;background:#fff}
+.dropt b{font-weight:600;font-size:15px;color:var(--ink)}
+.dropt .hint{font-size:12px}
+#import-status:empty{display:none}
+.help{margin-top:2rem}
+@container app (max-width:600px){
+  .top{margin-bottom:2rem}
+  .hero{font-size:34px;margin-bottom:.9rem}
+  .lead{font-size:15px;margin-bottom:1.5rem}
+  .gsync{flex-direction:column;align-items:stretch}
+  .gsync .go,.gsync .mini{width:100%}
+  .gper .mini{padding:11px 14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem;margin:1.25rem 0}
+  #import-result .actions{flex-direction:column;align-items:stretch;gap:10px}
+  #import-result .actions .go,#import-result .actions .btn{width:100%;text-align:center}
+  .actions{gap:10px}
+  .h2{font-size:26px}
+  .chips{margin:1.1rem 0 1.4rem}
+  .sentence{font-size:19px;line-height:1.9}
+  .sentence input,.sentence select{font-size:19px}
+  .sentence input[type=date]{font-size:17px}
+  .fields{grid-template-columns:1fr 1fr;gap:12px}
+  #s-goal .actions{flex-direction:column;align-items:stretch}
+  #s-goal .actions .go{width:100%}
+}
+/* ---- health check card (0.1.19) ---- */
+.hsum{margin:1rem 0 1.1rem;background:#F5F7F6;border-radius:16px;padding:.6rem 1rem}
+.hsum p{display:flex;align-items:center;gap:10px;margin:.35rem 0;font-size:14px;color:var(--mut)}.hsum .hd{margin:0}
+.hsum b{color:var(--ink);font-weight:600}
+
+.hfirst{background:#F5F7F6;border-radius:16px;padding:.9rem 1rem .6rem;margin-bottom:1.25rem}
+.hfirst .cap{margin:0 0 .5rem}
+.hfirst ol{margin:0;padding-left:1.1rem}
+.hfirst li{font-size:14px;line-height:1.45;margin:0 0 .55rem;color:var(--mut)}
+.hfirst li b{display:block;color:var(--ink);font-weight:600}
+.hlist{border-top:1px solid var(--line)}
+.hrow{display:flex;gap:12px;align-items:flex-start;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.hrow .hd{margin-top:6px;flex:none}
+.hmain{flex:1;min-width:0}
+.htop2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hn{font-weight:600;font-size:15px}
+.hv{font-weight:600;font-size:15px;white-space:nowrap;color:var(--ink)}
+.hx{display:inline-block;margin-left:6px;font-size:13px;color:var(--faint)}
+.hx.up{color:var(--g)}.hx.down{color:#C2453A}
+.hdesc{margin:.15rem 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
+.hfoot{font-size:11.5px;line-height:1.5;color:var(--faint);margin:1rem 0 0}
+.overlay{scrollbar-width:none}.overlay::-webkit-scrollbar{display:none}
+@container app (max-width:600px){.card{padding:1.5rem 1.1rem 1.25rem}}
+@media (min-width:700px){
+  .overlay{padding:0;background:#fff;animation:none}
+  .card{border-radius:0;box-shadow:none;min-height:100%;padding:44px 1.1rem 1.5rem;max-width:none}
+  .card .x{top:40px}
+}
+.skip{margin:1.5rem 0 0;text-align:center}
+#import-result:not([hidden]) ~ .skip{display:none}
+
+.hsrc{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}.hsrc .cap{margin:0 0 .4rem}.hsrc ul{margin:0;padding-left:1rem}.hsrc li{font-size:11.5px;line-height:1.45;margin:.3rem 0;color:var(--faint)}.hsrc a{color:var(--mut)}.dev a{color:#9fd8bf}
+
+/* data page numbers as tiles (0.1.21) */
+#import-stats{display:block;margin:1.25rem 0 1.25rem}
+#import-stats .cap{margin:0 0 .6rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#F5F7F6;border-radius:16px;padding:.8rem .95rem}
+.tile .k{margin:0 0 .2rem}
+.tile .n{font-size:24px;font-weight:600;line-height:1.15}
+.tile .n small{font-size:12px;margin:0 3px}
+.hfoot{text-align:center;font-size:12px;line-height:1.6;margin:1.25rem 0 .25rem}
+
+/* Garmin connected: one quiet line instead of the full card (0.1.28) */
+.garmin.on{border:none;padding:0;margin:0 0 .5rem;background:none}
+.garmin.on .gline{font-size:14px;color:var(--mut);font-weight:500}
+.garmin.on .gdot{width:8px;height:8px;box-shadow:0 0 0 3px var(--gl)}
+.gmore-t{margin-left:auto;font-size:13px;padding:4px 0}
+.garmin.on #g-more{margin-top:.6rem;border:1px solid var(--line);border-radius:20px;padding:.9rem 1.1rem}
+.garmin.on .status{font-size:12px;margin:.3rem 0 0 18px}
+.gfoot{margin:2rem 0 0;text-align:center}.gfoot .link{font-size:12px;color:var(--faint)}
+.garmin.on{margin:2rem 0 0;text-align:center}.garmin.on .gline{justify-content:center;font-size:13px}.garmin.on .status{margin:.2rem 0 0}.garmin.on + .gfoot{margin-top:.2rem}
+
+/* goal page as tidy cards (0.1.32) */
+#s-goal .h2{margin-bottom:1rem}
+.gcard{border:1px solid var(--line);border-radius:20px;padding:1rem 1.1rem 1.1rem;margin:0 0 .9rem;background:#fff}
+.gcard .cap{margin:0 0 .7rem}
+.chips.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.chips.opts .chip{width:100%;text-align:center;padding:11px 8px;border-radius:14px}
+.gfields{margin-top:.9rem;grid-template-columns:1fr 1fr}
+.gfields.one{grid-template-columns:1fr}
+.fields .wide{grid-column:1 / -1}
+.fields input[type=date]{min-width:0;width:100%;box-sizing:border-box}
+.fields input,.fields select{width:100%;box-sizing:border-box;min-width:0}
+#s-goal .actions{flex-direction:column;align-items:stretch;gap:6px;margin-top:1.25rem}
+#s-goal .actions .go{width:100%}
+
+/* goal suggestion note (0.1.34) */
+.gnote{margin-top:.9rem;background:var(--gl);border-radius:14px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:2px}
+.gnote p{margin:0;font-size:13px;line-height:1.45;color:var(--mut)}
+.gnote b{display:block;color:var(--g2);font-size:12px;font-weight:600;margin-bottom:2px}
+.gnote.warn{background:#FBF3DD}.gnote.warn b{color:#8a6a10}
+.gnote .link{align-self:flex-start;font-size:13px;padding:4px 0 0;color:var(--g2)}
+
+/* Norwegian date display over the native date picker (0.1.36) */
+.nodate{position:relative;display:block}
+.nodate-b{width:100%;box-sizing:border-box;text-align:left;font:500 16px 'Manrope',sans-serif;color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer}
+.nodate input[type=date]{position:absolute;left:0;bottom:0;width:100%;height:0;opacity:0;border:0;padding:0;pointer-events:none}
+[hidden]{display:none !important}
+
+/* goal page: one consistent card pattern (0.1.38) */
+#s-goal{padding-top:.25rem}
+#s-goal .gcard{padding:1rem 1rem 1.05rem}
+#s-goal .gcard .cap{font-weight:600;color:var(--mut);letter-spacing:.1em}
+.gnote{margin-top:.75rem;background:#F5F7F6;border-radius:12px;padding:.6rem .8rem}
+.gnote p{font-size:12.5px;line-height:1.5;color:var(--mut)}
+.gnote::before{content:'Forslag ut fra dine data';display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g2);margin-bottom:3px}
+.gnote.warn{background:#FBF5E6}.gnote.warn::before{color:#8a6a10}
+.nodate-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+
+/* brand: En dag om gangen */
+.brand span{font-weight:700;letter-spacing:-.2px;color:#14261C}.brand .brand-g{font-weight:700;color:#1F9D6A}
+
+
+
+/* logo: dots climbing up to the É (0.1.42) */
+.brand{gap:3px}.brand .brand-dots{width:30px;height:24px;margin-top:-10px}.brand span{font-size:17px}
+.brand .brand-dots{width:34px;height:27px;margin-top:-14px;margin-right:-2px}
+
+/* hero: small "Bli sterkere" left of the É accent, no periods (0.1.43) */
+.hero{display:flex;align-items:flex-start;gap:.3em;white-space:nowrap}
+.hero .hk{font-size:.4em;letter-spacing:-.01em;line-height:1.2;color:var(--ink);padding-top:.05em}
+@container app (max-width:700px){.hero{font-size:30px}}
+@container app (max-width:700px){.hero{font-size:min(30px,8.4cqi)}}
+@container app (max-width:700px){.hero{font-size:min(30px,8cqi)}}
+
+/* hero: "Bli sterkere" small, right of the É accent, above the green line (0.1.43) */
+.hero{display:block;position:relative;padding-top:.5em;white-space:nowrap}
+@container app (max-width:700px){.hero{font-size:34px}}
+.hero .hk{position:absolute;top:.25em;left:1.7em;font-size:.42em;line-height:1;padding:0;color:var(--ink)}
+.hero .g{display:block}
+
+/* logo A: dots arc up around the E, green dot is the accent (0.1.44) */
+.brand{gap:0;align-items:flex-end}.brand .brand-dots{width:24px;height:27px;margin:0 -10px 0 0}.brand span{font-size:17px;line-height:1;padding-bottom:3px}
+.brand .brand-dots{margin-bottom:-4px}
+.brand .brand-dots{margin-bottom:-1px;margin-right:-11px}
+
+/* version label 50 % smaller (0.1.45) */
+button.ver{font-size:8px;padding:2px 4px}
+/* logo dots: a bit higher above the E (0.1.46) */
+.brand .brand-dots{margin-bottom:2px}
+button.ver{font-size:10px}
+
+/* loading: green dot climbs from the bottom to the top of the arc (0.1.48) */
+.climb{display:flex;justify-content:center;margin-bottom:1rem}
+.climb circle{fill:#C9D3CD;transform-box:fill-box;transform-origin:center;animation:climbDot 2s ease-in-out infinite}
+.climb circle:nth-child(2){animation-delay:.32s}.climb circle:nth-child(3){animation-delay:.64s}
+.climb circle:nth-child(4){animation-delay:.96s}.climb circle:nth-child(5){animation-delay:1.28s}
+@keyframes climbDot{0%,30%,100%{fill:#C9D3CD;transform:scale(1)}8%,18%{fill:#1F9D6A;transform:scale(1.5)}}
+@media (prefers-reduced-motion: reduce){.climb circle{animation-duration:4s}}
+@keyframes climbDot{0%,17%,100%{fill:#C9D3CD;transform:scale(1)}3%,13%{fill:#1F9D6A;transform:scale(1.5)}}
+
+/* home page: one clean card pattern (0.1.49) */
+#s-plan .banner{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 .9rem}
+#s-plan .banner .bk{color:var(--mut);font-weight:600;letter-spacing:.1em}
+#s-plan .banner .bg{font-size:17px;line-height:1.3;margin:2px 0 12px}
+#s-plan .banner .bs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);padding-top:10px}
+#s-plan .banner .bs div{font-size:11.5px;color:var(--mut)}
+#s-plan .banner .bs b{font-size:15px;margin-top:1px}
+#s-plan .bw{flex-wrap:nowrap;gap:8px;margin-top:12px}
+#s-plan .bw input{flex:1;width:auto;min-width:0;padding:8px 12px;font-size:14px}
+#s-plan .bw .go{padding:8px 16px;font-size:14px}
+.tcard{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 2rem}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.thead .h2{margin:0 0 2px}
+.thead .k{margin:0;font-size:12.5px;color:var(--mut)}
+.tcard .ring{width:64px;height:64px;flex:none}
+.tcard .ring-bg,.tcard .ring-fg{stroke-width:10}
+.tcard .ring-n{font-size:58px;font-weight:700}
+.tcard .ring-l{font-size:30px}
+.tnote{font-size:14px;line-height:1.5;color:var(--ink);margin:12px 0 14px}
+.tcard .nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:10px;margin:0}
+.tcard .nums .k{font-size:11.5px;margin:0}
+.tcard .nums .n{font-size:16px;margin:1px 0 0}
+.tcard .tfs{display:block;margin:12px 0 0;font-size:13px;padding:0}
+.tcard{margin-bottom:.9rem}
+#today-rows{border:1px solid var(--line);border-radius:18px;padding:0 18px;margin:0}
+#today-rows .row{padding:14px 0}
+#today-rows .row + .row{border-top:1px solid var(--line)}
+#today-rows .row .t{font-size:16px;line-height:1.3}
+#s-plan .hcap{margin:1.8rem 0 .6rem;font-weight:600;color:var(--mut);letter-spacing:.1em}
+#s-plan .weekbar{margin-bottom:.4rem}
+#s-plan .week{border:1px solid var(--line);border-radius:18px;padding:0 14px}
+#s-plan .wk-h{display:none}
+#s-plan .wk-r{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:8px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+#s-plan .wk-r:first-of-type{border-top:0}
+#s-plan .wk-r .day{grid-row:1/3;font-size:13px;font-weight:600;color:var(--mut);padding-top:2px}
+#s-plan .wk-r.now .day{color:var(--g2)}
+#s-plan .wk-c{grid-column:2;display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;padding:0;border:0;background:none}
+#s-plan .wk-c .t{font-size:14.5px;font-weight:600;margin:0;line-height:1.3}
+#s-plan .wk-c .d{font-size:12px;color:var(--mut);margin:1px 0 0;line-height:1.35;overflow:hidden;text-overflow:ellipsis}
+#s-plan .wk-c + .wk-c{margin-top:2px}
+#s-plan .wk-c .r{display:flex;align-items:center;gap:6px;flex:none}
+#s-plan .miss{font-size:10.5px;padding:1px 7px}
+#s-plan .macro{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 .8rem}
+#s-plan .macro .k{font-size:11px;margin:0}
+#s-plan .macro .n{font-size:16px;margin:1px 0 0}
+#s-plan .list.soft li{font-size:13.5px;line-height:1.5}
+#plan-src{display:none}
+/* loading: green dot takes each dot's own size as it climbs (0.1.50) */
+@keyframes climbDot{0%,17%,100%{fill:#C9D3CD}3%,13%{fill:#1F9D6A}}
+.climb circle{transform:none}
+@keyframes climbStep{0%,19.9%{fill:#1F9D6A}20%,100%{fill:#C9D3CD}}
+.climb circle{animation:climbStep 2s linear infinite}
+.climb circle:nth-child(1){animation-delay:0s}.climb circle:nth-child(2){animation-delay:.4s}.climb circle:nth-child(3){animation-delay:.8s}.climb circle:nth-child(4){animation-delay:1.2s}.climb circle:nth-child(5){animation-delay:1.6s}
+.climb circle{fill:#C9D3CD;animation-fill-mode:backwards}
+.climb circle{animation-fill-mode:none}
+
+/* terms gate + footer link (0.1.51) */
+.terms p{font-size:13.5px;line-height:1.55;color:var(--ink);margin:0 0 .7rem}
+.terms p b{font-weight:700}
+.terms .k{font-size:11.5px;color:var(--mut)}
+.tcheck{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin:.6rem 0 1rem;cursor:pointer}
+.tcheck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--g)}
+#terms-go{width:100%}
+#terms-go:disabled{opacity:.4;cursor:not-allowed}
+.terms-foot{text-align:center;margin:2.5rem 0 1rem}
+.terms-foot .link{font-size:12px;color:var(--mut)}
+.terms-foot .copy{display:block;margin-top:6px;font-size:11px;color:var(--faint)}
+#s-plan .banner .bbar{background:#EDF2EF;height:6px;border-radius:3px;margin:12px 0 6px;overflow:hidden}#s-plan .banner .bbar i{display:block;height:100%;background:var(--g);border-radius:3px}#s-plan .banner .bp{font-size:12px;color:var(--mut);margin:0}
+
+/* footer (terms + ©) always at the bottom when the page is short (0.1.55) */
+main.wrap{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}
+main.wrap > .screen{width:100%}
+main.wrap > .terms-foot{margin-top:auto;padding-top:2.5rem}
+@media (min-width:700px){main.wrap{min-height:100%}.appview{display:flex;flex-direction:column}.appview > main.wrap{flex:1 0 auto}}
+@media (min-width:700px){.appview main.wrap{padding-bottom:20px}}
+main.wrap > .terms-foot{align-self:stretch;width:100%;margin-left:0;margin-right:0;text-align:center;box-sizing:border-box}.terms-foot .link{display:inline-block;margin:0 auto}
+/* header never squeezes the logo (0.1.56) */
+.brand{flex:none;white-space:nowrap}.top{gap:8px}button.ver{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}button.ver[data-upd]{color:var(--g2);font-weight:600}
+.appview > main.wrap{min-width:0;width:100%;max-width:100%}main.wrap > .screen{min-width:0}
+
+/* settings page + cogwheel (0.1.57) */
+.topr{display:flex;align-items:center;gap:2px;min-width:0}
+.gear{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;color:var(--mut);cursor:pointer}
+.gear:hover{background:#F5FAF7;color:var(--g2)}
+#s-settings{padding-top:.25rem}
+#s-settings .back{display:inline-block;font-size:13px;padding:0 0 .7rem;text-decoration:none}
+#s-settings .gcard{padding:1rem 1rem 1.05rem;border-radius:18px}
+#s-settings .gcard .cap{font-weight:600;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+#s-settings .fields{grid-template-columns:1fr 1fr;gap:12px}
+#s-settings .fields.one-col{grid-template-columns:1fr;margin-top:12px}
+#s-settings .lt{display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap}
+.fromw{font-size:10px;color:var(--g2);overflow:hidden;text-overflow:ellipsis}
+.snote{font-size:12px;line-height:1.45;color:var(--mut);margin:.7rem 0 0}
+.watches{display:flex;flex-direction:column}
+.wrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);min-height:44px}
+.wrow:first-child{border-top:0;padding-top:0}
+.wrow.off{opacity:.45;pointer-events:none}
+.wdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.wdot.on{background:var(--g);box-shadow:0 0 0 3px var(--gl)}
+.wn{flex:1;min-width:0;font-size:14.5px;font-weight:600}
+.wn small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.wrow .link{font-size:13px;padding:4px 0}
+.wgo{padding:7px 16px;font-size:13px}
+.soon{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--mut);background:#F5F7F6;border-radius:999px;padding:3px 9px}
+#excl .chip{font-size:13.5px;padding:10px 6px}
+.rem + .rem{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.rem .rf{margin-top:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.sw b{display:block;font-size:14.5px;font-weight:600}
+.sw small{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{flex:none;position:relative;width:42px;height:24px;border-radius:999px;background:var(--line2);transition:background .2s}
+.sw i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.sw input:checked + i{background:var(--g)}
+.sw input:checked + i::after{transform:translateX(18px)}
+.sw input:focus-visible + i{outline:2px solid var(--gm);outline-offset:2px}
+.toast{position:fixed;left:0;right:0;margin:0 auto;bottom:24px;z-index:50;width:calc(100% - 32px);max-width:420px;background:#14261C;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer;animation:in .25s ease}
+@media (min-width:700px){.toast{position:absolute;bottom:28px}}/* smaller cogwheel, centred on the logo text (0.1.58) */
+.gear{width:22px;height:22px;border-radius:6px}
+.topr{position:relative;top:3px}
+/* 0.2.0: plan notice, HELSE card in settings, DevCard rule lists */
+.pnote{font-size:13px;line-height:1.45;color:#8a6a10;background:#FBF5E6;border-radius:12px;padding:.55rem .75rem;margin:-4px 0 14px}
+.hq .sw{padding:9px 0}
+.hq .sw + .sw{border-top:1px solid var(--line)}
+.slabel{font-size:12.5px;color:var(--mut);margin:12px 0 8px}
+#plager .chip{font-size:13.5px;padding:10px 6px}
+.snote.warnn{color:#8a6a10}
+.drules{margin:.2rem 0 .4rem;padding-left:1rem}.drules li{margin:.2rem 0;line-height:1.4}.drules i{color:#c9b98a}/* 0.2.1: the hidden switch input stays inside its label, so focusing it never scrolls the phone screen away */
+.sw{position:relative}
+.sw input{left:0;top:0;margin:0}
+.vp{overflow:clip}
+/* Klokke: other watches folded away */
+.wmore{border-top:1px solid var(--line)}
+.wmore summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:11px 0 2px;font-size:14px;color:var(--mut)}
+.wmore summary::-webkit-details-marker{display:none}
+.wmore summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.wmore[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.wmore summary .soon{margin-left:2px}
+.wmore .wrow:first-of-type{border-top:0}
+/* goal suggestion card (0.2.3) */
+.gtip{display:flex;gap:11px;align-items:flex-start;margin-top:.9rem;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#EEF8F2 0%,#F8FCFA 100%);border:1px solid #DDEFE5}
+.gtip-i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--g);box-shadow:0 1px 3px rgba(15,110,86,.12)}
+.gtip b{display:block;font-size:13px;font-weight:700;color:var(--g2);margin:1px 0 3px}
+.gtip p{margin:0;font-size:13px;line-height:1.5;color:#4E5652}
+.gtip.warn{background:linear-gradient(135deg,#FFF6E3 0%,#FFFCF5 100%);border-color:#F3E4BF}
+.gtip.warn .gtip-i{color:#B7860B;box-shadow:0 1px 3px rgba(183,134,11,.15)}
+.gtip.warn b{color:#8A6A10}
+.galt{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.galt button{font:inherit;font-size:12.5px;font-weight:600;color:var(--g2);background:#fff;border:1px solid #DDEFE5;border-radius:999px;padding:5px 11px;cursor:pointer}
+.galt button:hover{border-color:var(--g);background:var(--gl)}
+/* confirm card: new plan (0.2.3) */
+#card-body .cnote{margin:.4rem 0 1.2rem;font-size:14px;line-height:1.55;color:#4E5652}
+#card-body .cbtns{display:flex;align-items:center;gap:18px}
+#card-body .cbtns .link{font-size:14px}
+/* days before the plan starts (0.2.3) */
+.weekbar .pre{opacity:.35}
+/* FormStatus: tap a row that is not green for tips (0.2.4) */
+details.hrow{display:block;padding:0}
+details.hrow > summary{display:flex;gap:12px;align-items:flex-start;padding:.8rem 0;list-style:none;cursor:pointer}
+details.hrow > summary::-webkit-details-marker{display:none}
+details.hrow .hmore{flex:none;align-self:center;width:7px;height:7px;margin:0 2px 0 4px;border-right:1.6px solid var(--faint);border-bottom:1.6px solid var(--faint);transform:rotate(45deg);transition:transform .2s}
+details.hrow[open] .hmore{transform:rotate(225deg)}
+details.hrow:hover .hmore{border-color:var(--g2)}
+.htips{margin:-.2rem 0 .85rem 24px;padding:.7rem .85rem;border-radius:12px;background:#F5F9F7}
+.htips .cap{margin:0 0 .35rem;font-size:10.5px}
+.htips ul{margin:0;padding-left:1.1rem}
+.htips li{font-size:13px;line-height:1.5;color:#4E5652;margin:.2rem 0}
+/* KOSTHOLD section tidy (0.2.6): numbers never clip, tips in one card */
+#s-plan .macro{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 14px}
+#s-plan .macro > div{min-width:0}
+#s-plan .macro .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-plan .macro .n{font-size:15px;white-space:nowrap}
+#s-plan .macro .n small{font-size:11px;margin-left:2px;color:var(--mut)}
+#s-plan .shop-a{margin:0 0 .8rem}
+#s-plan .shop-a .btn{width:100%}
+.tipcard{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 1rem}
+.tipcard .cap{margin:0 0 .4rem}
+.tiplist{list-style:none;margin:0;padding:0}
+.tiplist li{position:relative;padding:.4rem 0 .4rem 22px;font-size:13.5px;line-height:1.45;color:#4E5652}
+.tiplist li + li{border-top:1px solid var(--line)}
+.tiplist li::before{content:'';position:absolute;left:2px;top:.62rem;width:11px;height:6px;border-left:1.8px solid var(--g);border-bottom:1.8px solid var(--g);transform:rotate(-45deg)}
+#s-plan .plan-links{justify-content:center;margin-top:.4rem}
+/* confirm buttons centred (0.2.7) */
+#card-body .cbtns{justify-content:center}
+/* ongoing goals (0.2.10) */
+.gongo{margin:.2rem 0 0;font-size:13.5px;line-height:1.5;color:#4E5652}
+/* more room around the ongoing-plan line (0.2.12) */
+.gongo{margin:.9rem 2px .2rem;line-height:1.55}
+.gongo{margin:1.15rem 2px .35rem}
+.gongo + #g-note .gtip{margin-top:1.1rem}
+/* water summary as three small figures (0.2.13) */
+.wsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:.7rem 0 .2rem;padding:10px 12px;border-radius:14px;background:#F2F8FC;border:1px solid #E1EEF6}
+.wsum > div{min-width:0;text-align:center}
+.wsum b{display:block;font-size:16px;font-weight:700;color:#1F5F86;white-space:nowrap}
+.wsum span{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
+.wsum.bad{display:block;background:#FBF5E6;border-color:#F3E4BF;font-size:13px;color:#8A6A10;text-align:center}
+/* blank logo screen while the app starts (0.2.14) */
+body.booting .top, body.booting .terms-foot{visibility:hidden}
+.boot{display:flex;align-items:center;justify-content:center;min-height:70vh}
+.boot:not([hidden]){position:fixed;inset:0;min-height:0;background:#fff;z-index:5} /* 0.2.101: logo centred on the whole screen, like the phone's start screen */
+.boot[hidden]{display:none}
+.boot img{opacity:.9}
+/* macros spread over the full width (0.2.15) */
+#s-plan .macro{display:flex;justify-content:space-between;gap:8px;padding:12px 18px}
+#s-plan .macro > div{flex:0 1 auto}
+/* 0.2.16: week note as a soft callout, meal rows with a small slot label, FormStatus as a button */
+#s-plan .tnote{background:#F3F8F5;border-radius:12px;padding:10px 12px;margin:12px 0 14px;font-size:13.5px;line-height:1.5;color:#3E4843}
+#s-plan .tnote:empty{display:none}
+.mrow .mslot{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.mrow .mname{display:block;font-size:15px;line-height:1.35;color:var(--ink);font-weight:500}
+.mrow .sub{display:block;margin-top:3px}
+.mrow{padding-top:12px;padding-bottom:12px}
+.link.tfs{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.link.tfs:hover{border-color:#1F9E72;color:#1F9E72}
+#b-edit{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.2}
+#b-edit:hover{border-color:#1F9E72;color:#1F9E72}
+.btop{align-items:center}
+/* sources card (0.2.17) */
+.terms-foot .flinks{display:inline-flex;align-items:center;gap:8px}
+.terms-foot .fdot{color:var(--faint);font-size:12px}
+.srcl{list-style:none;margin:0;padding:0}
+.srcl li{border-bottom:1px solid var(--line)}
+.srcl li:last-child{border-bottom:0}
+.srcl a{display:block;padding:10px 0;text-decoration:none;color:inherit}
+.srcl .sw-what{display:block;font-size:14.5px;color:var(--ink);line-height:1.35}
+.srcl .sw-who{display:block;font-size:12px;color:#1F9E72;margin-top:2px}
+/* before/now comparison (0.2.18) */
+.cmp{border:1px solid var(--line);border-radius:18px;padding:6px 14px 10px;margin:0 0 .8rem}
+.cmp .crow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cmp .crow:last-of-type{border-bottom:0}
+.cmp .chead{padding:6px 0;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cmp .cname{font-size:14px;color:var(--ink);line-height:1.25}
+.cmp .cname span{display:block;font-size:11px;color:var(--mut)}
+.cmp .cb{font-size:15px;color:var(--mut);text-align:right}
+.cmp .cn{font-size:15px;font-weight:600;color:var(--ink);text-align:right}
+.cmp .chead .cb,.cmp .chead .cn{font-size:10.5px;font-weight:600;color:var(--mut)}
+.cmp .cdir{display:block;font-size:11px;font-weight:500;margin-top:1px}
+.cmp .cdir.up{color:#1F9E72}.cmp .cdir.down{color:#B7791F}.cmp .cdir.same{color:var(--mut)}
+.cmp .cfoot{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--mut)}
+/* 0.2.19: folds, resting HR chart, calendar, time selects */
+details.fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary::after{content:'';width:7px;height:7px;border-right:1.6px solid var(--mut);border-bottom:1.6px solid var(--mut);transform:rotate(45deg);margin-right:6px;transition:transform .2s}
+details.fold[open] > summary::after{transform:rotate(-135deg)}
+.rhrc:empty{display:none}
+.rhrc{border:1px solid var(--line);border-radius:18px;padding:12px 14px 4px;margin:0 0 .8rem}
+.rhr-h{display:flex;align-items:baseline;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.rhr-h b{font-size:16px;color:var(--ink)}.rhr-h small{font-size:11px;font-weight:400;color:var(--mut)}
+svg.rhr{width:100%;height:auto;display:block;margin-top:6px}
+svg.rhr text{font-size:9px;fill:#8A928E;font-family:inherit}
+svg.rhr .gl{stroke:#EEF1EF;stroke-width:1}
+svg.rhr .ln{fill:none;stroke:#1F9E72;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg.rhr .dot{fill:#1F9E72;stroke:#fff;stroke-width:1.5}
+svg.rhr .st{stroke:#B9C2BD;stroke-width:1;stroke-dasharray:3 3}
+svg.rhr .stl{fill:#6B746F;font-weight:600}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin:.2rem 0 .8rem}
+.cal-h h3{margin:0;font-size:20px}
+.cal-nav{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;color:var(--ink);cursor:pointer}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-w span{font-size:11px;color:var(--mut);padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
+.cal-d{aspect-ratio:1;border:0;border-radius:50%;background:none;font-size:15px;color:var(--ink);cursor:pointer;font-family:inherit}
+.cal-d:hover:not(:disabled){background:#EEF6F1}
+.cal-d.tod{font-weight:700}
+.cal-d.sel{background:#1F9E72;color:#fff;font-weight:600}
+.cal-d:disabled{color:#C9CFCC;cursor:default}
+select.tsel{width:100%}
+.rhrc .cfoot{font-size:12px;line-height:1.45;color:var(--mut)}
+svg.rhr text{font-size:11.5px}
+/* no lonely last words: lines are balanced (0.2.20) */
+p, li, h3, .sub, .cnote, .cfoot, .snote, .k{text-wrap:pretty}
+.cfoot, .cnote, .snote, .gongo, .tnote, .hint{text-wrap:balance}
+/* arrow between Før and Nå (0.2.21) */
+.cmp .crow{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) 74px minmax(0,.8fr);gap:6px}
+.cmp .cd{text-align:center}
+.cmp .cdir{display:inline-block;margin:0;font-size:11.5px;white-space:nowrap}
+.cmp .cfl span{display:block}
+/* better = green, worse = red (0.2.22) */
+.cmp .cn.up, .cmp .cdir.up{color:#1F9E72}
+.cmp .cn.down, .cmp .cdir.down{color:#C2413A}
+#s-plan .tnote{text-align:center}
+/* today rows: the right value sits on the label line, so the title gets the full width (0.2.27) */
+#today-rows .row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
+#today-rows .row > div{display:contents}
+#today-rows .row .k{grid-column:1;grid-row:1;margin:0}
+#today-rows .row > .r{grid-column:2;grid-row:1}
+#today-rows .row .t, #today-rows .row .d{grid-column:1 / -1}
+#today-rows .row{row-gap:0}
+#today-rows .row .t{margin:3px 0 0}
+#today-rows .row .d{margin:2px 0 0}
+.wn small.wlast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--faint)}
+/* reminders look like a phone notification, sliding in at the top (0.2.36) */
+.toast{top:12px;bottom:auto;display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.97);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:11px 14px;box-shadow:0 10px 30px rgba(20,38,28,.18);animation:tin .35s cubic-bezier(.2,.8,.2,1)}
+.toast[hidden]{display:none}
+@media (min-width:700px){.toast{top:14px;bottom:auto}}
+@keyframes tin{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.toast .tico{flex:none;width:34px;height:34px;border-radius:9px;background:#EAF6EF;padding:5px}
+.toast .tbody{flex:1;min-width:0}
+.toast .thead{display:flex;justify-content:space-between;gap:8px;margin:0;font-size:12px;color:var(--mut)}
+.toast .thead b{font-weight:600;color:var(--ink)}
+.toast .ttext{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--ink)}
+.rdemo{display:block;margin:10px 0 0;font-size:13px;padding:4px 0}
+#r-quote-f .rf{grid-template-columns:1fr}
+.toast{background:#fff}
+.toast .tico{display:block;object-fit:contain}
+/* notification: logo + text only, below the phone notch (0.2.37) */
+.toast{align-items:center}
+.toast .ttext{flex:1;min-width:0;margin:0}
+.toast .tnow{flex:none;align-self:flex-start;font-size:12px;color:var(--mut)}
+@media (min-width:700px){.toast{top:46px}}
+/* Garmin row: dot and 'Koble fra' on the name line, fetch time right below (0.2.38) */
+#watches .wrow.sel{align-items:flex-start}
+#watches .wrow.sel .wdot{margin-top:7px}
+#watches .wrow.sel .wn{line-height:1.4}
+#watches .wrow.sel .wn small{margin-top:2px}
+#watches .wrow.sel > .link{padding:0;line-height:1.4;margin-top:1px}
+#watches .wrow.sel > .wgo{align-self:center}
+
+/* plan tabs (0.2.39) */
+#s-plan .ptabs{position:sticky;top:0;z-index:6;background:#fff;display:flex;border-bottom:1px solid var(--line);margin:0 0 1.1rem}
+#s-plan .ptabs button{flex:1 1 0;min-width:0;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0 10px;font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--mut);cursor:pointer;white-space:nowrap;border-radius:0}
+#s-plan .ptabs button[aria-selected="true"]{color:var(--ink,#16201B);border-bottom-color:var(--g)}
+#s-plan .pager{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .2s}
+#s-plan .pager::-webkit-scrollbar{display:none}
+#s-plan .pane{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
+#s-plan .pane > :first-child{margin-top:0}
+
+/* tabs fit one screen (0.2.40): slightly tighter spacing on the plan pages, nothing hidden */
+main.wrap:has(#s-plan:not([hidden])) .top{margin-bottom:.4rem}
+#s-plan .ptabs{margin-bottom:.8rem}
+#s-plan .ptabs button{padding:10px 0 9px}
+#s-plan .banner{padding:12px 16px;margin-bottom:.7rem}
+#s-plan .banner .bg{margin:2px 0 8px}
+#s-plan .banner .bs{padding-top:8px}
+#s-plan .tcard{padding:13px 16px;margin-bottom:.7rem}
+#s-plan .tcard .h2{font-size:27px}
+#s-plan .tnote{margin:10px 0;padding:8px 12px;font-size:13px}
+#s-plan .tcard .nums{padding-top:8px}
+#s-plan .link.tfs{margin-top:10px;padding:8px 14px;font-size:13.5px}
+#s-plan #today-rows .row{padding:11px 0}
+#s-plan #today-rows .row .t{font-size:15px}
+#s-plan svg.rhr{margin-top:4px}
+#s-plan .rhrc .cfoot{margin:2px 0 8px !important}
+#s-plan .cmp .crow{padding:7px 0}
+#s-plan .tiplist li{padding:.32rem 0 .32rem 22px;font-size:13px;line-height:1.4}
+#s-plan .tiplist li::before{top:.55rem}
+#s-plan .week .wk-r{padding:8px 0}
+
+/* week page (0.2.41): training and food are two clearly separate tappable parts; plan pages fit without scrolling */
+#s-plan .wk-c .wl{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 1px;line-height:1.3}
+#s-plan .wk-c.wk-f{border-top:1px solid var(--line);margin-top:7px;padding-top:7px}
+#s-plan .wk-c .fd{font-size:13px;color:#3E4843;margin:0;line-height:1.35}
+#s-plan .wk-c + .wk-c.wk-f{margin-top:7px}
+main.wrap:has(#s-plan:not([hidden])) > .terms-foot{padding-top:.5rem;margin-bottom:0}
+main.wrap:has(#s-plan:not([hidden])) .terms-foot .copy{margin-top:2px}
+main.wrap:has(#s-plan:not([hidden])){padding-bottom:12px}
+#s-plan .foot:empty{display:none}
+#s-plan .wk-c.wk-f{border-radius:0}
+
+/* 0.2.42: mouse drag between tabs, slimmer FormStatus button, slightly smaller text in today's rows */
+#s-plan .pager.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+#s-plan .pager.dragging *{pointer-events:none}
+#s-plan .link.tfs{padding:5px 14px;font-size:13px;margin-top:9px}
+#s-plan #today-rows .row .k{font-size:12px}
+#s-plan #today-rows .row .r{font-size:13px}
+#s-plan #today-rows .row .t{font-size:14.5px}
+#s-plan #today-rows .row .d{font-size:13px}
+
+/* 0.2.43: training and food are two separate soft tiles, so it is clear they open separately */
+#s-plan .week{padding:0 10px}
+#s-plan .week .wk-r{padding:7px 0;column-gap:6px}
+#s-plan .wk-r .day{padding-top:9px}
+#s-plan .wk-c{background:#F6F8F7;border-radius:12px;padding:7px 10px}
+#s-plan .wk-c.click:hover{background:#EEF3F0}
+#s-plan .wk-c.wk-f{border-top:0;margin-top:5px;padding-top:7px;border-radius:12px}
+#s-plan .wk-c + .wk-c.wk-f{margin-top:5px}
+#s-plan .wk-c{min-height:34px;box-sizing:border-box;padding:6px 10px}
+#s-plan .wk-c .t{font-size:14px;line-height:1.3}
+#s-plan .wk-c .fd{font-size:13px;line-height:1.3;color:#3E4843}
+#s-plan .wk-c .r .m{font-size:12px;color:var(--mut);white-space:nowrap}
+#s-plan .wk-r .day{padding-top:8px}
+#s-plan .week{border:0;border-radius:0;padding:0}
+#s-plan .week .wk-r{grid-template-columns:32px minmax(0,1fr);column-gap:4px;padding:6px 0}
+#s-plan .wk-c{padding:6px 8px 6px 10px;gap:6px}
+#s-plan .wk-c .fd{font-size:12.5px}
+#s-plan .wk-c .r{gap:4px}
+#s-plan .wk-c{min-height:30px;padding-top:4px;padding-bottom:4px}
+#s-plan .week .wk-r{padding:4px 0}
+#s-plan .wk-c + .wk-c.wk-f{margin-top:4px}
+#s-plan .wk-r .day{padding-top:6px}
+
+/* training card fits one screen (0.2.43): tighter gaps between parts, centered done button */
+#card-body .sesscard h4{margin-top:16px;margin-bottom:6px}
+#card-body .sesscard .meta{margin-bottom:12px}
+#card-body .sesscard .lead{font-size:14px;line-height:1.45}
+#card-body .sesscard ul li{margin:2px 0}
+#card-body .sesscard .exr{padding:10px 14px}
+#card-body .mark{justify-content:center;margin-top:18px;flex-direction:column;gap:6px}
+
+/* 0.2.44: I DAG fits one screen also with a weight goal (progress bar + weigh-in field) */
+#s-plan .ptabs{margin-bottom:.6rem}
+#s-plan .ptabs button{padding:8px 0}
+#s-plan .banner{padding:10px 14px;margin-bottom:.6rem}
+#s-plan .banner .btop{margin:-2px 0}
+#b-edit{padding:3px 10px;font-size:12px}
+#s-plan .banner .bg{font-size:16px;margin:1px 0 6px}
+#s-plan .banner .bs{padding-top:6px}
+#s-plan .banner .bs b{font-size:14px}
+#s-plan .banner .bbar{margin:8px 0 4px}
+#s-plan .bw{margin-top:8px}
+#s-plan .bw input{padding:6px 12px}
+#s-plan .bw .go{padding:6px 16px}
+#s-plan .tcard{padding:11px 14px;margin-bottom:.6rem}
+#s-plan .tcard .ring{width:56px;height:56px}
+#s-plan .tcard .h2{font-size:25px}
+#s-plan .tnote{margin:8px 0;padding:6px 12px}
+#s-plan .tcard .nums{padding-top:6px}
+#s-plan .link.tfs{margin-top:8px}
+#s-plan #today-rows .row{padding:8px 0}
+main.wrap:has(#s-plan:not([hidden])) > .terms-foot{padding-top:.3rem}
+main.wrap:has(#s-plan:not([hidden])) .terms-foot .copy{margin-top:0}
+#s-plan .week .wk-r{padding:9px 0}
+#s-plan .week .wk-r .day{padding-top:6px}
+body.dragging, body.dragging *{cursor:grabbing !important;user-select:none}
+/* 0.2.46: training tile soft green, food tile soft warm, so the two are easy to tell apart */
+#s-plan .wk-c{background:#EEF6F1}
+#s-plan .wk-c.click:hover{background:#E3F0E8}
+#s-plan .wk-c.wk-f{background:#F8F3EA}
+#s-plan .wk-c.wk-f.click:hover{background:#F2EADC}
+
+/* 0.2.47: a bit more air on I DAG (top half) and between the days on UKEN; food tile neutral grey */
+#s-plan .banner{padding:12px 16px;margin-bottom:.85rem}
+#s-plan .banner .bg{margin:2px 0 9px}
+#s-plan .banner .bs{padding-top:8px}
+#s-plan .tcard{padding:14px 16px;margin-bottom:.85rem}
+#s-plan .tcard .ring{width:60px;height:60px}
+#s-plan .tnote{margin:11px 0;padding:8px 12px}
+#s-plan .tcard .nums{padding-top:9px}
+#s-plan .link.tfs{margin-top:11px}
+#s-plan .week .wk-r{padding:14px 0}
+#s-plan .wk-c.wk-f{background:#F3F4F3}
+#s-plan .wk-c.wk-f.click:hover{background:#EAECEA}
+/* weight goal: the banner has a progress bar and a weigh-in field, so keep the tighter spacing there (0.2.47) */
+#s-plan:has(#b-weigh) .banner{padding:10px 14px;margin-bottom:.6rem}
+#s-plan:has(#b-weigh) .banner .bg{margin:1px 0 6px}
+#s-plan:has(#b-weigh) .banner .bs{padding-top:6px}
+#s-plan:has(#b-weigh) .tcard{padding:11px 14px;margin-bottom:.6rem}
+#s-plan:has(#b-weigh) .tcard .ring{width:56px;height:56px}
+#s-plan:has(#b-weigh) .tnote{margin:8px 0;padding:6px 12px}
+#s-plan:has(#b-weigh) .tcard .nums{padding-top:6px}
+#s-plan:has(#b-weigh) .link.tfs{margin-top:8px}
+
+/* FormStatus fits one screen (0.2.47): summary on one line, tips run on after the name, tighter rows */
+#card-body .hsum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:.55rem .9rem;margin:.7rem 0 .8rem}
+#card-body .hsum p{margin:0;gap:6px;font-size:13px}
+#card-body .hfirst{padding:.7rem .9rem .35rem;margin-bottom:.6rem}
+#card-body .hfirst .cap{margin:0 0 .35rem}
+#card-body .hfirst li{font-size:13px;line-height:1.4;margin:0 0 .4rem}
+#card-body .hfirst li b{display:inline}
+#card-body .hrow, #card-body details.hrow > summary{padding:.5rem 0}
+#card-body .hfoot{margin:.6rem 0 0;font-size:11.5px;line-height:1.45}
+#card-body .hsum{flex-wrap:nowrap;gap:8px;padding:.5rem .8rem}
+#card-body .hsum p{font-size:12.5px;white-space:nowrap;gap:5px}
+#card-body .hfirst li{margin:0 0 .25rem}
+#card-body .hrow, #card-body details.hrow > summary{padding:.4rem 0}
+#card-body .hfoot{margin-top:.4rem}
+main.wrap:has(#s-plan:not([hidden])) .top{margin-bottom:.8rem}
+
+/* FormStatus rows (0.2.48): fixed slots for the trend arrow and the open arrow, so all values line up */
+#card-body .hv{display:inline-flex;align-items:baseline;justify-content:flex-end}
+#card-body .hv .hx{display:inline-block;width:18px;margin-left:4px;text-align:center;flex:none}
+#card-body .hrow .hmore{flex:none;align-self:center;width:7px;height:7px;margin:0 2px 0 4px;border-right:1.6px solid var(--faint);border-bottom:1.6px solid var(--faint);transform:rotate(45deg)}
+#card-body .hrow .hmore-x{visibility:hidden}
+#card-body .hrow:not(details){display:flex;gap:12px;align-items:flex-start}
+
+/* FormStatus as a tidy table (0.2.48), same look as «Fremgang siden start» */
+#card-body .hrow:not(details), #card-body details.hrow > summary{display:grid;grid-template-columns:10px minmax(0,1fr) auto 18px 9px;column-gap:10px;align-items:start;padding:9px 0}
+#card-body .hrow .hd{margin-top:6px}
+#card-body .hname{min-width:0}
+#card-body .hname .hn{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.3}
+#card-body .hname .hdesc{display:block;font-size:12px;line-height:1.35;color:var(--mut);margin:1px 0 0}
+#card-body .hval{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;text-align:right;line-height:1.3}
+#card-body .hrow .hx{width:18px;margin:0;text-align:center;line-height:1.3;font-size:13px}
+#card-body .hrow .hmore{margin:7px 0 0;align-self:start}
+#card-body .hval small{display:block;font-size:11px;font-weight:400;color:var(--mut);line-height:1.3;margin-top:1px}
+
+/* 0.2.49: a bit more air in the top half of I DAG (not with a weight goal, which needs the room) */
+#s-plan:not(:has(#b-weigh)) .banner{padding:15px 16px 14px;margin-bottom:1rem}
+#s-plan:not(:has(#b-weigh)) .banner .btop{margin:0}
+#s-plan:not(:has(#b-weigh)) .banner .bg{margin:5px 0 11px}
+#s-plan:not(:has(#b-weigh)) .banner .bs{padding-top:10px}
+#s-plan:not(:has(#b-weigh)) .tcard{padding:16px 16px 14px}
+#s-plan:not(:has(#b-weigh)) .thead .k{margin-top:2px}
+
+/* goal page fits one screen (0.2.50): nothing hidden, just tighter */
+#s-goal .gcard{padding:.75rem .9rem .8rem;margin-bottom:.6rem}
+#s-goal .gcard .cap{margin:0 0 .5rem}
+#s-goal .gcard:first-child .fields{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#s-goal .fields label{font-size:11px;gap:3px}
+#s-goal .fields input, #s-goal .fields select{font-size:14px;padding:7px 8px;border-radius:10px}
+#s-goal .fields select{padding-right:2px}
+#s-goal .gfields{margin-top:.6rem;gap:8px}
+#s-goal .nodate-b{font-size:14px;padding:7px 8px}
+#s-goal .chips.opts{gap:6px}
+#s-goal .chips.opts .chip{padding:8px 6px;font-size:13.5px;border-radius:12px}
+#s-goal .gtip{margin-top:.6rem;padding:9px 11px;gap:9px}
+#s-goal .gtip-i{width:26px;height:26px}
+#s-goal .gtip b{font-size:12.5px;margin:0 0 2px}
+#s-goal .gtip p{font-size:12.5px;line-height:1.42}
+#s-goal .gongo + #g-note .gtip{margin-top:.6rem}
+#s-goal .gcard:has(#equip){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#s-goal .gcard:has(#equip) .cap{margin:0;white-space:nowrap}
+#s-goal #equip{display:flex;gap:6px;flex:none}
+#s-goal #equip .chip{width:auto;padding:7px 12px}
+#s-goal .err:empty{display:none}
+#s-goal .actions{flex-direction:row;align-items:center;gap:12px;margin-top:.7rem}
+#s-goal .actions .go{flex:1;width:auto}
+main.wrap:has(#s-goal:not([hidden])) .top{margin-bottom:1rem}
+main.wrap:has(#s-goal:not([hidden])) > .terms-foot{padding-top:.3rem;margin-bottom:0}
+main.wrap:has(#s-goal:not([hidden])) .terms-foot .copy{margin-top:0}
+main.wrap:has(#s-goal:not([hidden])){padding-bottom:12px}
+#s-goal{padding-top:0}
+#s-goal .gcard:first-child .fields{grid-template-columns:.8fr 1.35fr 1fr 1fr}
+#s-goal .gcard:has(#equip){display:block}
+#s-goal .gcard:has(#equip) .cap{margin:0 0 .45rem}
+#s-goal #equip{display:grid;grid-template-columns:1fr 1fr}
+#s-goal #equip .chip{width:100%;padding:7px 6px}
+#s-goal .gtip p{line-height:1.38}
+#s-goal .galt{flex-wrap:nowrap;margin-top:7px}
+#s-goal .galt button{font-size:12px;padding:4px 9px;white-space:nowrap}
+#s-goal .gongo{text-align:center}
+#s-goal .actions{flex-direction:column;align-items:center;gap:2px;margin-top:.6rem}
+#s-goal .actions .go{flex:none;width:auto;min-width:200px;padding:9px 26px;font-size:15px}
+#s-goal .actions .link{font-size:13px;padding:4px 8px}
+/* goal box with two numbers (0.2.53): use the full width, centered */
+#s-plan .banner .bs.n2{grid-template-columns:1fr 1fr;text-align:center}
+#s-plan .banner .bs.n1{grid-template-columns:1fr;text-align:center}
+#card-body .shop-when{margin:-2px 0 10px;font-size:14px;color:var(--mut)}#card-body .shop-when::first-letter{text-transform:uppercase}
+#card-body .actions:has(#shop-reset){justify-content:center}
+
+/* 5-phone view (0.2.63): on/off button beside the phone; nothing extra inside the frames */
+.pc-toggle{display:none}
+@media (min-width:700px){.pc-toggle{display:block;position:fixed;top:12px;left:12px;z-index:40;padding:8px 14px;border-radius:999px;background:#101614;color:#7ee2b4;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.18)}}
+.framed .pc-toggle,.framed .dev{display:none!important}
+html.framed{scrollbar-width:none}html.framed::-webkit-scrollbar,html.framed *::-webkit-scrollbar{display:none}html.framed *{scrollbar-width:none}
+
+/* 0.2.72: the terms button in the app's own style (was a plain white browser button), grey until the box is ticked */
+#terms-go{display:block;width:100%;margin-top:.4rem;padding:14px 20px;border:none;border-radius:999px;background:var(--g);color:#fff;font:600 15px 'Manrope',sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 6px 18px rgba(30,110,70,.18);transition:background .2s,box-shadow .2s,transform .1s}
+#terms-go:not(:disabled):active{transform:scale(.98)}
+#terms-go:disabled{opacity:1;background:#E3E8E5;color:#8E9893;box-shadow:none;cursor:not-allowed}
+/* 0.2.72: «Koble til Garmin» and the line under it, centered */
+#g-off > .actions{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+#g-off > .actions .hint{max-width:280px}
+
+/* phone status lines + test buttons in settings (0.2.84) */
+.diag{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.diag .snote{margin:0}
+.diag-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.diag-b .ghost{padding:8px 16px;font-size:13px}
+
+/* FREMGANG on one screen (0.2.86): stress and energy added two rows, so the rows and the graph card are tighter */
+.cmp .crow{padding:6px 0}
+.cmp .cfoot{margin:6px 0 0}
+.rhrc{padding:10px 14px 2px}
+.rhrc .cfoot{margin:0 0 8px!important}
+.cmp{padding:4px 14px 8px}
+/* iPhone app only (0.2.92): logo, version and cogwheel sat tight under the status bar */
+html.ios-app .top{padding-top:14px}
+/* iPhone app only (0.2.93): the app moves the pages itself on a sideways swipe (app.js), so Safari only scrolls up/down here */
+html.ios-app #s-plan .pager{touch-action:pan-y}
+
+/* 0.2.96: exercise drawings – thumbnail in the session card, tap opens start and end pictures */
+.exr.haspic{cursor:pointer;transition:background .15s}
+.exr.haspic:active{background:#F5F8F6}
+.exthumb{width:56px;height:56px;flex:none;border-radius:12px;background:#EAF4FB;object-fit:contain}
+.exb{min-width:0;flex:1}
+.expics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.expics.one{grid-template-columns:1fr}
+.expics figure{margin:0;background:#EAF4FB;border-radius:16px;overflow:hidden;position:relative}
+.expics img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.expics.one img{max-height:300px}
+.expics figcaption{position:absolute;left:8px;top:8px}
+.exn{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;font-weight:600;line-height:20px;text-align:center}
+.exhow{margin:0!important}
+/* 0.2.97: no thumbnail in the list (drawings only when the exercise is tapped); a quiet › says it opens */
+.exr.haspic .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.exr .t .exgo{flex:none;color:var(--faint);font-weight:500}
+
+/* 0.2.105.wip01: «Form Status» looks like a real button (was a thin outlined link) */
+.link.tfs,#s-plan .link.tfs{background:#E8F5EF;border:1px solid #BFE3D3;color:#137A59;font-weight:700;padding:10px 14px;border-radius:12px;box-shadow:0 1px 2px rgba(17,17,17,.06)}
+.link.tfs:hover,#s-plan .link.tfs:hover{background:#DCF0E7;border-color:#1F9E72;color:#137A59}
+/* 0.2.108: the dots in the logo 2 px further right (text stays put) */
+.brand .brand-dots{transform:translateX(2px)}
+/* 0.2.108: one wide picture per exercise (start and end side by side) */
+.expics.wide{grid-template-columns:1fr}.expics.wide figure{background:#fff;border:1px solid #E6ECE9}
+.expics.wide img{aspect-ratio:3/2;object-fit:contain}
+/* 0.2.109: the start logo is held on top for at least 3 s, then fades away */
+.boot.hold{z-index:9999;transition:opacity .3s ease}.boot.hold.fade{opacity:0}
+
+/* nettapp: install line floats at the bottom over the footer, so it never changes the page size (0.2.66) */
+#install-bar{position:fixed;bottom:10px;left:0;right:0;z-index:70;display:flex;align-items:center;gap:10px;margin:0 12px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:9px 10px 9px 14px;border:1px solid #E3E8E5;border-radius:12px;background:#F6F9F7;font-size:13.5px;color:#33413A;line-height:1.35}
+#install-bar>span{flex:1}
+#install-bar svg{vertical-align:-2px}
+#install-bar .ib-go{flex:none;border:0;border-radius:999px;background:#1F9D6A;color:#fff;font:inherit;font-weight:600;padding:7px 14px;cursor:pointer}
+#install-bar .ib-x{flex:none;border:0;background:none;color:#8A968F;font-size:20px;line-height:1;padding:0 2px;cursor:pointer}
+
+/* phone versions (0.2.71): no DevCard - it is for development on the PC only */
+#dev,.dev{display:none!important}
+
+/* MaKe.ai demo: the note under the full-screen phone (only where the phone frame shows) */
+.demo-note{display:none}
+@media (min-width:700px){.demo-note{display:block;position:fixed;left:0;right:0;bottom:12px;margin:0;padding:0 16px;text-align:center;font:13px/1.4 system-ui,sans-serif;color:#6B7570}}

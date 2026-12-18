@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Én dag om gangen</title>
+<link rel="icon" href="logo.svg">
+<script src="seed.js"></script>
+<script src="demo.js?v=4"></script>
+<script src="i18n.js?v=0.2.115d4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap">
+
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Én dag">
+<script src="api.js?v=0.2.115d1"></script>
+<link rel="stylesheet" href="styles.css?v=0.2.115d5">
+</head>
+<body class="booting">
+<!-- on a PC the app is shown inside a phone frame; on a real phone the frame is invisible -->
+<script>/* the iPhone app only (0.2.92): marked before the first paint, so the top bar doesn't jump */ try { if (window.Capacitor?.getPlatform?.() === 'ios') { document.documentElement.classList.add('ios-app');
+  /* 0.2.94: iPhone zoomed in on a field with text under 16 px (age, weight …) and stayed zoomed in. maximum-scale=1 stops
+     that auto-zoom; on iPhone pinch-zoom still works, since iOS ignores it for the user's own zoom. */
+  document.querySelector('meta[name=viewport]')?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1'); } } catch (e) {}</script>
+<div class="device" id="device"><span class="notch"></span>
+<div class="vp">
+<div class="appview" id="appview">
+<main class="wrap">
+  <header class="top">
+    <a class="brand" href="#" id="home" data-noi18n><img class="brand-dots" src="logo.svg" alt="" width="24" height="27"><span aria-label="Én dag om gangen">En dag <b class="brand-g">om gangen</b></span></a>
+    <span class="topr">
+      <button class="ver" id="ver" title="Se endringsloggen">Alpha</button>
+      <button class="gear" id="gear" type="button" aria-label="Innstillinger" title="Innstillinger"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </span>
+  </header>
+
+  <!-- 1. Import -->
+  <section id="s-boot" class="screen boot"><svg class="bootlogo" viewBox="40 246 24 27" width="89" height="100" aria-label="Laster …" role="img"><circle cx="44" cy="270" r="1.5" fill="#C9D3CD"/><circle cx="43" cy="263" r="2" fill="#C9D3CD"/><circle cx="46" cy="256" r="2.5" fill="#C9D3CD"/><circle cx="52" cy="251" r="3" fill="#C9D3CD"/><circle cx="60" cy="250" r="3.6" fill="#F1F4F2"/><circle id="bootdot" cx="60" cy="250" r="3.6" fill="#1F9D6A"/></svg></section>
+  <script>/* 0.2.100: the green dot glides up through the grey dots (smooth curve, growing), 0.65 s a round, straight back to the
+     bottom; until the loading screen is gone. Driven by script so it also runs where the phone is set to reduce animations. */
+  (() => { const P = [[44, 270, 1.5], [43, 263, 2], [46, 256, 2.5], [52, 251, 3], [60, 250, 3.6]], S = [];
+    const cr = (a, b, c, d, t, j) => .5 * (2 * b[j] + (-a[j] + c[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * t * t * t);
+    for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)];
+      for (let k = 0; k < 40; k++) { const t = k / 40; S.push([cr(a, b, c, d, t, 0), cr(a, b, c, d, t, 1), b[2] + (c[2] - b[2]) * t]); } }
+    S.push(P[P.length - 1]);
+    const L = [0]; for (let i = 1; i < S.length; i++) L.push(L[i - 1] + Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1]));
+    const T = L[L.length - 1], DUR = 650;
+    function f(now) {
+      const dot = document.getElementById('bootdot'), boot = document.getElementById('s-boot');
+      if (!dot || !boot || boot.hidden) return; // the app is ready (or the loading screen shows its error): stop
+      const p = (now % DUR) / DUR, e = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p), s = (.35 * p + .65 * e) * T;
+      let i = 1; while (i < L.length - 1 && L[i] < s) i++;
+      const u = (s - L[i - 1]) / ((L[i] - L[i - 1]) || 1), A = S[i - 1], B = S[i];
+      dot.setAttribute('cx', A[0] + (B[0] - A[0]) * u); dot.setAttribute('cy', A[1] + (B[1] - A[1]) * u); dot.setAttribute('r', A[2] + (B[2] - A[2]) * u);
+      requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f); })();</script>
+  <script>/* 0.2.99: the animated logo is on screen – hand over from the phone's still start screen to it right away.
+     0.2.101: iPhone only – Android's own start screen glides the dot itself and stays until the first page is ready. */ requestAnimationFrame(() => requestAnimationFrame(() => { try { const C = window.Capacitor; if (C?.isNativePlatform?.() && C.getPlatform?.() === 'ios') (C.Plugins?.SplashScreen || C.registerPlugin('SplashScreen')).hide(); } catch (e) {} }));</script>
+  <section id="s-import" class="screen" hidden>
+    <div class="garmin" id="garmin">
+      <div id="g-off">
+        <div class="actions" style="margin-top:0"><button class="go" id="g-show">Koble til klokken</button><span class="hint">Henter søvn, hvilepuls, skritt og økter automatisk</span></div>
+        <form id="g-form" hidden autocomplete="off">
+          <ol class="steps">
+            <li>Åpne <a id="g-keylink" href="https://connect.garmin.com/app/settings/personalApiToken" target="_blank" rel="noopener">Garmin Connect → Personal API Key</a></li>
+            <li>Trykk «Create Key», velg hvor lenge den skal vare, og kopier nøkkelen</li>
+            <li>Lim den inn her</li>
+          </ol>
+          <div class="fields" style="margin-top:1rem;grid-template-columns:1fr">
+            <label>Personal API Key<input type="password" id="g-key" spellcheck="false" autocomplete="off"></label>
+          </div>
+          <p class="hint" style="margin:.75rem 0 0">Offisiell Garmin-tilgang. Nøkkelen lagres bare på denne PC-en, og du kan slette den hos Garmin når som helst.</p>
+          <div class="actions" style="margin-top:1.25rem"><button class="go" id="g-login" type="submit">Koble til</button><button class="link g-cancel" type="button">Avbryt</button></div>
+        </form>
+      </div>
+      <div id="g-on" hidden>
+        <p class="gline"><span class="gdot"></span><span id="g-name">Klokken koblet til</span></p>
+        <div id="g-more" hidden>
+        <div class="gsync">
+          <label class="gper">Periode<select id="g-days" class="mini"><option value="30">30 dager</option><option value="90" selected>90 dager</option><option value="182">6 måneder</option><option value="365">1 år</option><option value="730">2 år</option><option value="max">Alt</option></select></label>
+          <button class="go" id="g-sync">Hent data fra klokken</button>
+        </div>
+        <div class="glinks"><button class="link" id="g-logout">Koble fra</button></div>
+        </div>
+      </div>
+      <p class="status" id="g-status"></p>
+    </div>
+    <p class="status" id="import-status"></p>
+    <div id="import-result" hidden>
+      <div class="stats" id="import-stats"></div>
+      <div class="actions"><button class="go" id="to-goal">Fortsett til din Plan</button><button class="ghost btn" id="health-a">Form Status</button></div>
+    </div>
+    <p class="skip"><button class="link" id="skip-import">Fortsett uten data</button></p>
+    <p class="gfoot" id="g-foot" hidden><button class="link" id="g-logout2">Koble fra klokken</button></p>
+  </section>
+
+  <!-- 2. Goal -->
+  <section id="s-goal" class="screen" hidden>
+    <div class="gcard">
+      <p class="cap">OM DEG</p>
+      <div class="fields">
+        <label>Alder<input type="number" id="age" min="12" max="99" placeholder="35"></label>
+        <label>Kjønn<select id="sex"><option value="mann">Mann</option><option value="kvinne">Kvinne</option></select></label>
+        <label>Vekt (kg)<input type="number" id="weight" min="30" max="300" step="0.1" placeholder="80"></label>
+        <label>Høyde (cm)<input type="number" id="height" min="120" max="230" placeholder="178"></label>
+        <label class="wide" hidden>Økter per uke (settes av forslaget)<select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      </div>
+    </div>
+    <div class="gcard">
+      <p class="cap">HVA VIL DU OPPNÅ?</p>
+      <div class="chips opts" id="chips">
+        <button class="chip on" data-goal="weight">Gå ned i vekt</button>
+        <button class="chip" data-goal="strength">Bli sterkere</button>
+        <button class="chip" data-goal="run">Løpe lenger</button>
+        <button class="chip" data-goal="health">Bedre helse</button>
+      </div>
+      <div id="goal-sentence"></div>
+    </div>
+    <div class="gcard">
+      <p class="cap">HVOR TRENER DU?</p>
+      <div class="chips opts" id="equip">
+        <button class="chip on" data-eq="gym">Treningssenter</button>
+        <button class="chip" data-eq="none">Hjemme</button>
+      </div>
+    </div>
+    <p class="err" id="goal-err"></p>
+    <div class="actions"><button class="go" id="make-plan">Lag planen min</button><button class="link" id="back-import">Tilbake</button></div>
+  </section>
+
+  <!-- 3. Loading -->
+  <section id="s-loading" class="screen center" hidden>
+    <div class="climb" aria-hidden="true"><svg viewBox="40 246 24 27" width="64" height="72"><circle cx="44" cy="270" r="1.5"/><circle cx="43" cy="263" r="2"/><circle cx="46" cy="256" r="2.5"/><circle cx="52" cy="251" r="3"/><circle cx="60" cy="250" r="3.6"/></svg></div>
+    <p class="lead" style="text-align:center">Lager planen din …</p>
+  </section>
+
+  <!-- 0. Terms (must be accepted before use) -->
+  <section id="s-terms" class="screen" hidden>
+    <div class="gcard">
+      <p class="cap">VILKÅR OG ANSVAR</p>
+      <div class="terms" id="terms-text"></div>
+      <label class="tcheck"><input type="checkbox" id="terms-ok"> Jeg har lest og godtar vilkårene, og jeg er minst 18 år.</label>
+      <button class="btn" id="terms-go" disabled>Fortsett</button>
+    </div>
+  </section>
+
+  <!-- 4. Plan -->  <section id="s-plan" class="screen" hidden>
+    <nav class="ptabs" id="ptabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true">I DAG</button>
+      <button type="button" role="tab" aria-selected="false">FREMGANG</button>
+      <button type="button" role="tab" aria-selected="false">UKEN</button>
+      <button type="button" role="tab" aria-selected="false">KOSTHOLD</button>
+    </nav>
+    <div class="pager" id="pager">
+    <div class="pane" role="tabpanel">
+    <div class="banner" id="banner"></div>
+    <div class="tcard">
+      <div class="thead">
+        <div>
+          <h2 class="h2" id="greet">God morgen</h2>
+          <p class="k" id="plan-cap"></p>
+          <p hidden id="last-visit"></p>
+        </div>
+        <svg viewBox="0 0 170 170" class="ring" role="img" aria-label="Fremgang mot målet">
+          <circle cx="85" cy="85" r="76" class="ring-bg"/>
+          <circle cx="85" cy="85" r="76" class="ring-fg" id="ring-fg" transform="rotate(-90 85 85)"/>
+          <text x="85" y="86" text-anchor="middle" class="ring-n" id="ring-n">0</text>
+          <text x="85" y="122" text-anchor="middle" class="ring-l" id="ring-l"></text>
+        </svg>
+      </div>
+      <p class="tnote" id="coach-note"></p>
+      <p class="pnote" id="plan-notice" hidden></p>
+      <div class="nums" id="nums"></div>
+      <button class="link tfs" id="health-b">Form Status</button>
+    </div>
+    <div class="rows" id="today-rows"></div>
+    <p class="foot" id="plan-src"></p>
+    </div>
+    <div class="pane" role="tabpanel">
+    <div class="rhrc" id="rhr-chart"></div>
+    <div class="cmp" id="cmp"></div>
+    </div>
+    <div class="pane" role="tabpanel">
+    <div class="weekbar" id="weekbar"></div>
+    <div class="week" id="week"></div>
+    </div>
+    <div class="pane" role="tabpanel">
+    <div class="macro" id="macro"></div>
+    <div class="actions shop-a"><button class="ghost btn" id="open-shop">Handleliste denne uken</button></div>
+    <ul class="list" id="meals" hidden></ul>
+    <div class="tipcard"><p class="cap">TIPS</p><ul class="tiplist" id="tips"></ul></div>
+    </div>
+    </div>
+  </section>
+  <!-- 5. Settings (cogwheel in the header) -->
+  <section id="s-settings" class="screen" hidden>
+    <button class="link back" id="set-back" type="button">← Tilbake</button>
+    <div class="gcard">
+      <p class="cap">OM DEG</p>
+      <div class="fields">
+        <label><span class="lt">Alder<small class="fromw" data-w="age" hidden>Fylt inn fra klokken</small></span><input type="number" id="set-age" min="12" max="99" placeholder="35"></label>
+        <label><span class="lt">Kjønn<small class="fromw" data-w="sex" hidden>Fylt inn fra klokken</small></span><select id="set-sex"><option value="mann">Mann</option><option value="kvinne">Kvinne</option></select></label>
+        <label><span class="lt">Vekt (kg)<small class="fromw" data-w="weight" hidden>Fylt inn fra klokken</small></span><input type="number" id="set-weight" min="30" max="300" step="0.1" placeholder="80"></label>
+        <label><span class="lt">Høyde (cm)<small class="fromw" data-w="height" hidden>Fylt inn fra klokken</small></span><input type="number" id="set-height" min="120" max="230" placeholder="178"></label>
+      </div>
+    </div>
+    <div class="gcard">
+      <p class="cap">KLOKKE</p>
+      <div class="watches" id="watches"></div>
+      <div class="diag" id="w-diag" hidden>
+        <p class="snote" id="w-diag-t"></p>
+        <div class="diag-b"><button class="ghost btn" type="button" id="w-refetch">Hent på nytt nå</button></div>
+      </div>
+    </div>
+    <div class="gcard">
+      <p class="cap">MAT DU IKKE SPISER</p>
+      <div class="chips opts" id="excl"></div>
+      <div class="fields one-col"><label>Annet (skill med komma)<input type="text" id="excl-other" maxlength="200" placeholder="f.eks. sopp, koriander" autocomplete="off"></label></div>
+      <p class="snote" id="excl-note">Kostplanen oppdateres uten disse.</p>
+    </div>
+    <div class="gcard">
+      <p class="cap">PÅMINNELSER</p>
+      <div class="rem" data-demo="train">
+        <label class="sw"><span><b>Trening</b><small>På dager med økt som ikke er gjort</small></span><input type="checkbox" id="r-train"><i></i></label>
+        <div id="r-train-f"><div class="fields rf"><label>Klokkeslett<select id="r-train-t" class="tsel"></select></label></div></div>
+      </div>
+      <div class="rem" data-demo="water">
+        <label class="sw"><span><b>Vann</b><small>Små glass jevnt gjennom dagen</small></span><input type="checkbox" id="r-water"><i></i></label>
+        <div id="r-water-f">
+          <div class="fields rf">
+            <label>Liter per dag<input type="number" id="r-w-l" min="0.5" max="5" step="0.1"></label>
+            <label>Påminnelse hver<select id="r-w-every"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">120 min</option></select></label>
+            <label>Fra<select id="r-w-from" class="tsel"></select></label>
+            <label>Til<select id="r-w-to" class="tsel"></select></label>
+          </div>
+          <div class="wsum" id="r-w-line"></div>
+        </div>
+      </div>
+      <div class="rem" data-demo="quote">
+        <label class="sw"><span><b>Motivasjon</b><small>Et kort, oppmuntrende sitat</small></span><input type="checkbox" id="r-quote"><i></i></label>
+        <div id="r-quote-f">
+          <div class="fields rf"><label>Hvor ofte<select id="r-q-n"><option value="1">1 gang om dagen</option><option value="2">2 ganger om dagen</option><option value="3">3 ganger om dagen</option></select></label></div>
+          <p class="snote" id="r-q-when"></p>
+        </div>
+      </div>
+      <p class="snote" id="r-perm" hidden></p>
+      <div class="diag" id="ln-diag" hidden>
+        <p class="snote" id="ln-diag-t"></p>
+        <div class="diag-b"><button class="ghost btn" type="button" id="ln-test">Send testvarsel</button><button class="ghost btn" type="button" id="ln-exact" hidden>Slå på nøyaktig tid</button></div>
+      </div>
+    </div>
+  </section>
+  <p class="terms-foot"><span class="flinks"><button class="link" id="src-link" type="button">Kilder</button><span class="fdot">·</span><button class="link" id="terms-link" type="button">Vilkår og ansvar</button></span><span class="copy">© 2026 MaKe.ai</span></p>
+</main>
+</div><!-- /appview -->
+
+<!-- detail card (training session, recipe, shopping list) -->
+<div class="overlay" id="overlay" hidden>
+  <article class="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+    <button class="x" id="card-close" aria-label="Lukk">✕</button>
+    <div id="card-body"></div>
+  </article>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><img src="logo.svg" alt="" class="tico"><p class="ttext" id="toast-t"></p><span class="tnow">nå</span></div>
+</div><!-- /vp -->
+</div><!-- /device -->
+<p class="demo-note">This is a simulated demo. It shows a made-up person who has used the app for 45 days. Nothing you do here is saved.</p>
+<aside class="dev" id="dev" aria-label="DevCard: kilder"></aside>
+<script>
+// safety net (0.2.85): if the app is still on the logo after 8 s (a half-loaded update: new and old files mixed),
+// clear the saved copies and load fresh once; if that doesn't help either, offer a button. Saved data is not touched.
+setTimeout(async () => {
+  const boot = document.getElementById('s-boot');
+  if (!boot || boot.hidden) return;
+  if (!sessionStorage.getItem('aipt.bootfix')) {
+    sessionStorage.setItem('aipt.bootfix', '1');
+    // demo copy: the real app's offline files on this web address are never touched
+    location.replace(location.pathname + '?fresh=' + Date.now());
+    return;
+  }
+  boot.innerHTML = '<img src="logo.svg" alt="" width="56" height="63"><p style="margin:18px 0 12px;color:#7A817D;font:14px Manrope,sans-serif;text-align:center">Appen startet ikke ordentlig.</p><button class="go" type="button" id="boot-retry">Prøv igjen</button>';
+  boot.style.flexDirection = 'column';
+  try { const C = window.Capacitor; if (C?.isNativePlatform?.()) (C.Plugins?.SplashScreen || C.registerPlugin('SplashScreen')).hide(); } catch (e) {} // 0.2.97: show the button
+  document.getElementById('boot-retry').onclick = () => { sessionStorage.removeItem('aipt.bootfix'); location.replace(location.pathname + '?fresh=' + Date.now()); };
+}, 8000);
+// 0.2.97: the phone's start screen waits for the first page (app.js hides it); never longer than 20 s, whatever happens
+setTimeout(() => { try { const C = window.Capacitor; if (C?.isNativePlatform?.()) (C.Plugins?.SplashScreen || C.registerPlugin('SplashScreen')).hide(); } catch (e) {} }, 20000);
+{ let n = 0; const t = setInterval(() => { const b = document.getElementById('s-boot'); if ((b && b.hidden) || ++n > 60) { clearInterval(t); if (b && b.hidden) sessionStorage.removeItem('aipt.bootfix'); } }, 1000); } // started fine: arm the net again
+</script>
+<script type="module" src="app.js?v=0.2.115d5"></script>
+</body>
+</html>
