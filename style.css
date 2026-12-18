@@ -141,7 +141,8 @@ details.watch .body p { margin: 10px 0 0; }
 .ptabs button { font: inherit; font-size: 15.5px; font-weight: 500; background: none; border: 0; border-bottom: 2px solid transparent;
   margin-bottom: -1px; padding: 10px 14px; color: var(--soft); cursor: pointer; white-space: nowrap; }
 .ptabs button:hover { color: var(--ink); }
-@media (max-width: 600px) { .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; } .ptabs button { padding: 10px 2px; font-size: 14.5px; } }
+@media (max-width: 600px) { .ptabs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0; } .ptabs button { grid-column: span 3; padding: 10px 2px; font-size: 14.5px; } .ptabs button:nth-child(n+5) { grid-column: span 4; } }
+@media (max-width: 350px) { .ptabs button { font-size: 12.5px; } }
 .ptabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: #1F9D6A; }
 .pane { padding-top: 6px; }
 .pane > h2:first-child { margin-top: 30px; }
