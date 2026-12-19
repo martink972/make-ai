@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vPilot Transcriber – MaKe.ai</title>
+<meta name="description" content="vPilot Transcriber: a Windows program that writes what is said on the VATSIM radio as text, live, while it is spoken.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%2339FF88' font-family='Consolas,monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap">
+<link rel="stylesheet" href="style.css?v=31">
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a href="./" aria-label="MaKe.ai home">
+    <svg class="logo" viewBox="20 20 180 46" role="img" aria-label="MaKe.ai">
+      <rect x="20.75" y="20.75" width="178.5" height="44.5" rx="22.25" fill="#111" stroke="#2c2c2c" stroke-width="1.5"/>
+      <text x="110" y="51" text-anchor="middle" font-size="23" font-weight="800" fill="#fff" font-family="Consolas,Menlo,monospace">&gt;MaKe<tspan fill="#39FF88">.ai</tspan><tspan class="cur" fill="#39FF88">_</tspan></text>
+    </svg>
+  </a>
+  <nav><a href="./">← All apps</a></nav>
+</div></header>
+
+<main class="doc">
+  <div class="hero">
+    <h1 class="applogo name"><img src="img/vpilot-icon.png" width="256" height="256" alt=""><span>vPilot <b>Transcriber</b></span></h1>
+    <p class="lead">Reads the VATSIM radio for you: what is said in vPilot becomes text, live, while it is spoken. <span class="beta">Beta</span></p>
+  </div>
+
+  <nav class="ptabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-pane="about" aria-selected="true">About</button>
+    <button role="tab" data-pane="how" aria-selected="false">How it works</button>
+    <button role="tab" data-pane="need" aria-selected="false">What you need</button>
+    <button role="tab" data-pane="questions" aria-selected="false">Questions</button>
+  </nav>
+
+  <section class="pane" id="about" role="tabpanel">
+  <h2>What it is</h2>
+  <p>Flying online on VATSIM means listening to real people on the radio, often fast and with many accents. vPilot Transcriber is a small Windows program that writes it all down, so you can read a clearance again instead of asking for it again.</p>
+  <figure class="winshot"><img src="img/vpilot-window.webp" width="1600" height="568" alt="The vPilot Transcriber window with a conversation between a controller and a pilot"><figcaption>Example with made-up calls</figcaption></figure>
+  <div class="grid">
+    <div class="card"><h3>Live</h3><p>The words appear while they are spoken, not after the call is over.</p></div>
+    <div class="card"><h3>Only the radio</h3><p>It hears vPilot and nothing else. The simulator and your music never reach it.</p></div>
+    <div class="card"><h3>Knows aviation</h3><p>Callsigns, runways, headings and frequencies. With an NVIDIA graphics card it uses a speech model trained on air traffic control.</p></div>
+    <div class="card"><h3>Knows who is flying</h3><p>Callsigns are checked against the pilots who are online on VATSIM right now.</p></div>
+  </div>
+  <ul class="facts">
+    <li>Windows</li>
+    <li>English radio calls</li>
+    <li>Speech is turned into text on your own PC</li>
+  </ul>
+  </section>
+
+  <section class="pane" id="how" role="tabpanel" hidden>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Start it together with vPilot.</b> It waits until vPilot is running, then starts listening by itself.</li>
+    <li><b>Read along.</b> Grey words are still being heard and may change. White words are settled.</li>
+    <li><b>See who said what.</b> Each call gets its own line and time, so the controller and the pilot's readback are easy to tell apart.</li>
+    <li><b>Look back later.</b> The text is saved in one file per day. The <i>Transcripts</i> button opens the folder.</li>
+  </ol>
+  <h2>In the window</h2>
+  <div class="grid">
+    <div class="card"><h3>On top</h3><p>Keeps the window in front of the simulator.</p></div>
+    <div class="card"><h3>Text size</h3><p>Hold Ctrl and turn the mouse wheel.</p></div>
+    <div class="card"><h3>Airline names</h3><p>Callsigns are written the way they are said, with the airline’s name when it is known.</p></div>
+    <div class="card"><h3>Clear</h3><p>Empties the window. The saved text stays.</p></div>
+  </div>
+  </section>
+
+  <section class="pane" id="need" role="tabpanel" hidden>
+  <h2>What you need</h2>
+  <ul class="list yes big">
+    <li>Windows 11, or Windows 10 version 2004 or newer</li>
+    <li>vPilot, connected to VATSIM</li>
+    <li>Internet the first time, to fetch the speech model</li>
+  </ul>
+  <h2>Graphics card or processor</h2>
+  <p>The program chooses by itself. Both work, but an NVIDIA graphics card gives the best text.</p>
+  <div class="grid">
+    <div class="card"><h3>With an NVIDIA card</h3><p>Uses the large model trained on air traffic control. About 3 GB is fetched the first time.</p></div>
+    <div class="card"><h3>Without</h3><p>Runs on the processor with a smaller, general model. About 0.5 GB is fetched the first time.</p></div>
+  </div>
+  </section>
+
+  <section class="pane" id="questions" role="tabpanel" hidden>
+  <h2>Questions</h2>
+  <details class="watch"><summary>Is the text always right?</summary><div class="body"><p style="margin-top:0">No. Poor sound, strong accents and two people talking at once can still give mistakes. Use it as a help, and ask the controller when you are in doubt.</p></div></details>
+  <details class="watch"><summary>Does it send my radio calls anywhere?</summary><div class="body"><p style="margin-top:0">No. The speech is turned into text on your own PC. The program goes online for two things: to fetch the speech model the first time, and to read VATSIM’s public list of who is online.</p></div></details>
+  <details class="watch"><summary>What is saved?</summary><div class="body"><p style="margin-top:0">The text and the sound of the calls, on your own PC only. You can delete the files whenever you like. The sound contains other people’s voices, so please don’t share it.</p></div></details>
+  <details class="watch"><summary>Does it work with other programs than vPilot?</summary><div class="body"><p style="margin-top:0">No, it is made for vPilot.</p></div></details>
+  <details class="watch"><summary>Can I download it?</summary><div class="body"><p style="margin-top:0">Not yet. It is in Beta, and there is no public download for now.</p></div></details>
+  <p class="small" style="margin-top:22px">An independent program by MaKe.ai, for use with flight simulators only. It is not made or endorsed by VATSIM or the makers of vPilot.</p>
+  </section>
+</main>
+
+<footer class="site"><a href="about.html">About</a> · <a href="privacy.html?v=3">Privacy</a><br>© 2026 MaKe.ai</footer>
+
+<script>
+  // page sections as tabs; the address (#how …) remembers the tab, so a link can open one directly
+  const panes = [...document.querySelectorAll('.pane')], ptabs = document.querySelectorAll('.ptabs button');
+  const open = (id, push) => {
+    if (!panes.some((p) => p.id === id)) id = 'about';
+    panes.forEach((p) => { p.hidden = p.id !== id; });
+    ptabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pane === id)));
+    const row = document.querySelector('.ptabs'), on = row.querySelector('[aria-selected="true"]'); // phones: slide the menu so the open tab is in view
+    row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - on.offsetWidth) / 2;
+    if (push) history.replaceState(null, '', id === 'about' ? location.pathname : '#' + id);
+  };
+  ptabs.forEach((b) => b.addEventListener('click', () => open(b.dataset.pane, true)));
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+  open(location.hash.slice(1));
+</script>
+</body>
+</html>

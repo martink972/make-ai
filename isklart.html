@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isklart – MaKe.ai</title>
+<meta name="description" content="Isklart: figure skating competitions, entry lists, start times, results and rankings in one app.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%2339FF88' font-family='Consolas,monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap">
+<link rel="stylesheet" href="style.css?v=31">
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a href="./" aria-label="MaKe.ai home">
+    <svg class="logo" viewBox="20 20 180 46" role="img" aria-label="MaKe.ai">
+      <rect x="20.75" y="20.75" width="178.5" height="44.5" rx="22.25" fill="#111" stroke="#2c2c2c" stroke-width="1.5"/>
+      <text x="110" y="51" text-anchor="middle" font-size="23" font-weight="800" fill="#fff" font-family="Consolas,Menlo,monospace">&gt;MaKe<tspan fill="#39FF88">.ai</tspan><tspan class="cur" fill="#39FF88">_</tspan></text>
+    </svg>
+  </a>
+  <nav><a href="./">← All apps</a></nav>
+</div></header>
+
+<main class="doc">
+  <div class="hero">
+    <h1 class="applogo"><img src="img/isklart-logo.webp" width="1043" height="235" alt="Isklart"></h1>
+    <p class="lead">Figure skating in one place: competitions, entry lists, start times, results and rankings. <span class="beta">Alpha</span></p>
+  </div>
+
+  <nav class="ptabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-pane="about" aria-selected="true">About</button>
+    <button role="tab" data-pane="how" aria-selected="false">How it works</button>
+    <button role="tab" data-pane="questions" aria-selected="false">Questions</button>
+  </nav>
+
+  <section class="pane" id="about" role="tabpanel">
+  <h2>What it is</h2>
+  <p>Figure skating information is spread over many websites. Isklart collects it from open sources and shows it in one app, for skaters, families, coaches and anyone who follows the sport in Norway and abroad.</p>
+  <div class="grid">
+    <div class="card"><h3>Calendar</h3><p>Norwegian and international competitions, both upcoming and past.</p></div>
+    <div class="card"><h3>Skaters</h3><p>Search for a skater and see their results collected in one profile.</p></div>
+    <div class="card"><h3>Rankings</h3><p>Norgescup and Group A rankings.</p></div>
+    <div class="card"><h3>Favorites</h3><p>Star the competitions and skaters you follow, and find them quickly.</p></div>
+  </div>
+  <ul class="facts">
+    <li>Android and iPhone</li>
+    <li>Norwegian and English</li>
+    <li>No account</li>
+  </ul>
+  </section>
+
+  <section class="pane" id="how" role="tabpanel" hidden>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Find a competition.</b> The calendar opens on the next one. Search by name, venue or category, or use the filters for region, season and month.</li>
+    <li><b>Open it.</b> Every category has its entry list and programs, with start times and scores once the organizer has published them.</li>
+    <li><b>Follow it live.</b> When a program is under way, tap <i>In progress</i> to see the results. They refresh while the list is open.</li>
+    <li><b>Save your favorites.</b> Tap the star on a competition or a skater, and it is waiting for you under <i>Favorites</i>.</li>
+  </ol>
+  <div class="shots">
+    <figure><div class="phone"><div class="scr"><img src="img/isklart-cal.webp" width="860" height="1864" alt="The calendar with upcoming competitions" loading="lazy"></div></div><figcaption>Calendar</figcaption></figure>
+    <figure><div class="phone"><div class="scr"><img src="img/isklart-comp.webp" width="860" height="1864" alt="A competition with its categories" loading="lazy"></div></div><figcaption>Competition</figcaption></figure>
+    <figure><div class="phone"><div class="scr"><img src="img/isklart-fav.webp" width="860" height="1864" alt="Saved competitions" loading="lazy"></div></div><figcaption>Favorites</figcaption></figure>
+  </div>
+  </section>
+
+  <section class="pane" id="questions" role="tabpanel" hidden>
+  <h2>Questions</h2>
+  <details class="watch"><summary>Where does the information come from?</summary><div class="body"><p style="margin-top:0">From open start lists and result pages: Kunstløpresultater, Norges Skøyteforbund (the Norwegian Skating Association) and ISU Results. The links are in the app under <i>Settings</i> → <i>Result sources</i>.</p></div></details>
+  <details class="watch"><summary>Why are some start times or scores missing?</summary><div class="body"><p style="margin-top:0">Isklart can only show what the organizer has published, in a format the app can read. At competitions scored on paper, results may not come until the category or the whole event has finished.</p></div></details>
+  <details class="watch"><summary>What do Electronic, Partly electronic and Paper mean?</summary><div class="body"><p style="margin-top:0">How the competition is scored. It tells you what to expect: electronically scored events can show results along the way, while paper-scored events often publish them at the end.</p></div></details>
+  <details class="watch"><summary>Can I get notifications?</summary><div class="body"><p style="margin-top:0">On iPhone, yes. Choose which lists, schedules and favorite skater results you want to hear about under <i>Settings</i> → <i>Notifications</i>.</p></div></details>
+  <details class="watch"><summary>Where are my favorites saved?</summary><div class="body"><p style="margin-top:0">On your own phone. There is no account.</p></div></details>
+  <details class="watch"><summary>Can I try it?</summary><div class="body"><p style="margin-top:0">Not yet. Isklart is in Alpha, which means we are still building and testing it ourselves.</p></div></details>
+  </section>
+</main>
+
+<footer class="site"><a href="about.html">About</a> · <a href="privacy.html?v=3">Privacy</a><br>© 2026 MaKe.ai</footer>
+
+<script>
+  // page sections as tabs; the address (#how …) remembers the tab, so a link can open one directly
+  const panes = [...document.querySelectorAll('.pane')], ptabs = document.querySelectorAll('.ptabs button');
+  const open = (id, push) => {
+    if (!panes.some((p) => p.id === id)) id = 'about';
+    panes.forEach((p) => { p.hidden = p.id !== id; });
+    ptabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pane === id)));
+    const row = document.querySelector('.ptabs'), on = row.querySelector('[aria-selected="true"]'); // phones: slide the menu so the open tab is in view
+    row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - on.offsetWidth) / 2;
+    if (push) history.replaceState(null, '', id === 'about' ? location.pathname : '#' + id);
+  };
+  ptabs.forEach((b) => b.addEventListener('click', () => open(b.dataset.pane, true)));
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+  open(location.hash.slice(1));
+</script>
+</body>
+</html>

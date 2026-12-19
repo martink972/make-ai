@@ -183,6 +183,35 @@ footer.site a { display: inline-block; margin-bottom: 8px; }
 .bugok .bk{width:50px;height:50px;border-radius:50%;background:#1f9d6b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700}
 .bugok b{font-size:19px}.bugok small{font-size:14px;color:#555}
 
+/* three apps side by side on the front page (under each other on phones and narrow windows) */
+.apps.three:has(.app.only) { grid-template-columns: repeat(3, 256px); justify-content: center; justify-items: stretch; gap: 18px; width: auto; }
+.three .app.only { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; min-height: 92px; padding: 18px 14px 14px; text-align: center; }
+.three .app.only .brandlg { font-size: 21px; }
+.three .lg { display: block; height: 32px; width: auto; }
+.three .nm, .applogo.name { font-family: 'Manrope', system-ui, sans-serif; font-weight: 700; letter-spacing: -.012em; }
+.three .nm { display: flex; align-items: center; gap: 9px; height: 32px; font-size: 18.5px; color: #14261C; }
+.three .nm img { display: block; width: 28px; height: 28px; }
+.three .nm span { color: inherit; font-size: inherit; white-space: nowrap; }
+.three .nm b { display: inline; font-weight: 700; color: #1b7f86; }
+.three .app .what { font-size: 13.5px; color: var(--soft); }
+@media (max-width: 860px) { .apps.three:has(.app.only) { grid-template-columns: min(320px, 100%); } }
+
+/* app pages with a picture as logo, and their pictures */
+.applogo { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.applogo img { display: block; width: auto; height: clamp(44px, 9vw, 58px); }
+.applogo.name { font-size: clamp(26px, 6.4vw, 40px); color: #14261C; line-height: 1.1; }
+.applogo.name b { font-weight: 700; color: #1b7f86; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+.shots figure, .winshot { margin: 0; }
+.shots .phone { --w: 100%; display: block; width: 100%; margin: 0; padding: 7px; border-radius: 32px; box-shadow: 0 0 0 1px #2b2b2b, 0 10px 30px rgba(16, 24, 32, .14); }
+.shots .scr { border-radius: 26px; }
+.shots .scr img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(--faint); }
+.winshot { margin: 24px 0 4px; }
+.winshot img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px #2b2b2b, 0 14px 40px rgba(16, 24, 32, .18); }
+.list.big { font-size: 16.5px; }
+.hero .beta { margin-left: 2px; }
+
 /* ---------- phones: everything in one place (last, so it wins) ---------- */
 .try-open { display: none; }
 @media (max-width: 600px) {
@@ -237,3 +266,10 @@ footer.site a { display: inline-block; margin-bottom: 8px; }
 }
 /* a phone held sideways: the footer must not lie on top of the front page */
 @media (max-height: 560px) { .home { padding: 28px 24px 0; gap: 18px; } .home footer { position: static; padding: 14px 24px; } }
+
+@media (max-width: 600px) {
+  .shots { display: flex; gap: 16px; margin: 22px -20px 0; padding: 0 20px 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots figure { flex: 0 0 62%; scroll-snap-align: center; }
+}
+@media (max-width: 860px) { .home footer { position: static; padding-top: 14px; } .home { padding-bottom: 24px; } }
