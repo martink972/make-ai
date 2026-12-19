@@ -142,8 +142,6 @@ details.watch .body p { margin: 10px 0 0; }
 .ptabs button { font: inherit; font-size: 15.5px; font-weight: 500; background: none; border: 0; border-bottom: 2px solid transparent;
   margin-bottom: -1px; padding: 10px 14px; color: var(--soft); cursor: pointer; white-space: nowrap; }
 .ptabs button:hover { color: var(--ink); }
-@media (max-width: 600px) { .ptabs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0; } .ptabs button { grid-column: span 3; padding: 10px 2px; font-size: 14.5px; } .ptabs button:nth-child(n+5) { grid-column: span 4; } }
-@media (max-width: 350px) { .ptabs button { font-size: 12.5px; } }
 .ptabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: #1F9D6A; }
 .pane { padding-top: 6px; }
 .pane > h2:first-child { margin-top: 30px; }
@@ -184,3 +182,58 @@ footer.site a { display: inline-block; margin-bottom: 8px; }
 .bugok.on>div{transform:scale(1)}
 .bugok .bk{width:50px;height:50px;border-radius:50%;background:#1f9d6b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700}
 .bugok b{font-size:19px}.bugok small{font-size:14px;color:#555}
+
+/* ---------- phones: everything in one place (last, so it wins) ---------- */
+.try-open { display: none; }
+@media (max-width: 600px) {
+  .bar .in { padding: 12px 20px; }
+  .bar .logo { width: 116px; }
+  .bar nav a { display: block; padding: 8px 0 8px 12px; }
+  main.doc { padding: 28px 20px 8px; }
+  main.doc + footer.site { margin-top: 32px; }
+  footer.site { padding: 20px 20px 24px; }
+  footer.site a { margin: 0 4px 6px; padding: 8px 2px 2px; }
+  body { font-size: 16px; line-height: 1.6; }
+  .lead, .hero .lead, .about .lead { font-size: 17px; line-height: 1.5; }
+  .about p { font-size: 16px; line-height: 1.6; }
+  h2 { font-size: 22px; margin: 40px 0 10px; }
+  .pane > h2:first-child { margin-top: 22px; }
+  .brandlg { font-size: clamp(28px, 8.6vw, 36px); margin-bottom: 10px; }
+
+  /* the menu: one row that slides sideways, out to the edges of the screen; fades where there is more */
+  .ptabs { margin: 22px -20px 0; padding: 0 20px; gap: 22px; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+  .ptabs button { flex: none; margin-bottom: 0; padding: 12px 0; font-size: 16px; }
+  .ptabs button:last-child { margin-right: 28px; }
+
+  /* lists in straight lines */
+  .grid { gap: 10px; margin-top: 18px; }
+  .card { padding: 14px 16px; }
+  .wgrid { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line); border-radius: 16px; margin-top: 18px; }
+  .wgrid .card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 0; border-radius: 0; background: none; }
+  .wgrid .card + .card { border-top: 1px solid var(--line); }
+  .wgrid .card h3 { margin: 0; }
+  .wgrid .card p { padding: 0; text-align: right; white-space: nowrap; }
+  .facts { display: grid; gap: 8px; justify-content: start; margin-left: 2px; }
+  .makers { display: grid; grid-template-columns: 1fr 1fr; }
+  .makers li { justify-content: center; padding: 10px 8px; }
+  details.watch summary { flex-wrap: wrap; position: relative; gap: 0; padding: 13px 48px 13px 16px; line-height: 1.4; }
+  details.watch summary small { flex-basis: 100%; margin-top: 2px; }
+  details.watch summary::after { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); }
+  details.watch .body { padding: 0 16px 14px; font-size: 15px; }
+  ol.steps > li { padding: 0 0 14px 42px; }
+  .tabs { display: flex; }
+  .tabs button { flex: 1; padding: 9px 12px; }
+
+  /* 16 px in the fields: an iPhone zooms the whole page in when they are smaller */
+  .form { margin-top: 20px; }
+  .form input, .form select, .form textarea { font-size: 16px; width: 100%; min-width: 0; }
+  .send, .btn-out { display: block; width: 100%; text-align: center; }
+
+  /* Test the App: a button that opens it on the whole screen, instead of a phone inside the phone */
+  .phone, .try-full { display: none; }
+  .try-open { display: block; margin: 18px 0 0; padding: 14px 20px; border-radius: 999px; background: #1F9D6A; color: #fff; font-weight: 600; text-align: center; }
+  .demo-note { margin-top: 14px; }
+}
+/* a phone held sideways: the footer must not lie on top of the front page */
+@media (max-height: 560px) { .home { padding: 28px 24px 0; gap: 18px; } .home footer { position: static; padding: 14px 24px; } }

@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%2339FF88' font-family='Consolas,monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 <header class="bar"><div class="in">
@@ -152,7 +152,8 @@
   <section class="pane" id="try" role="tabpanel" hidden>
   <h2>Test the App</h2>
   <p class="muted">A working copy of the app, as it looks on an ordinary day 45 days into a plan. All the numbers are made up, and nothing you do here is saved – reload to start over.</p>
-  <p class="small" style="text-align:center;margin:18px 0 0"><a href="demo/?lang=en" target="_blank" rel="noopener">Open the demo full screen ↗</a></p>
+  <a class="try-open" href="demo/?lang=en" target="_blank" rel="noopener">Open the demo →</a>
+  <p class="small try-full" style="text-align:center;margin:18px 0 0"><a href="demo/?lang=en" target="_blank" rel="noopener">Open the demo full screen ↗</a></p>
   <div class="phone" style="margin-top:14px"><div class="scr"><iframe id="demo-frame" title="One Day at a Time – demo" data-src="demo/?lang=en"></iframe></div></div>
   <p class="small demo-note">This is a simulated demo. It shows a made-up person who has used the app for 45 days. Nothing you do here is saved.</p>
   </section>
@@ -222,8 +223,10 @@
     if (!panes.some((p) => p.id === id)) id = 'about';
     panes.forEach((p) => { p.hidden = p.id !== id; });
     ptabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pane === id)));
+    const row = document.querySelector('.ptabs'), on = row.querySelector('[aria-selected="true"]'); // phones: slide the menu so the open tab is in view
+    row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - on.offsetWidth) / 2;
     const fr = document.getElementById('demo-frame');
-    if (id === 'try' && fr && !fr.getAttribute('src')) fr.src = fr.dataset.src; // the demo loads only when its tab is opened
+    if (id === 'try' && fr && fr.offsetParent && !fr.getAttribute('src')) fr.src = fr.dataset.src; // the demo loads only when its tab is opened (and its frame is shown: not on phones)
     if (id === 'try') fitDemo();
     if (push) history.replaceState(null, '', id === 'about' ? location.pathname : '#' + id);
   };
@@ -232,7 +235,7 @@
   addEventListener('hashchange', () => open(location.hash.slice(1)));
   // the demo phone: the app's 430-wide screen scaled to the frame
   function fitDemo() { const s = document.querySelector('.phone .scr'); if (s && s.clientWidth) s.style.setProperty('--s', (s.clientWidth / 430).toFixed(4)); }
-  addEventListener('resize', fitDemo);
+  addEventListener('resize', () => { const on = document.querySelector('.ptabs [aria-selected="true"]'); if (on && on.dataset.pane === 'try') open('try'); }); // also when a phone is turned
   open(location.hash.slice(1));
 </script>
 </body>
