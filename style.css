@@ -273,3 +273,13 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
   .shots figure { flex: 0 0 62%; scroll-snap-align: center; }
 }
 @media (max-width: 860px) { .home footer { position: static; padding-top: 14px; } .home { padding-bottom: 24px; } }
+
+/* front page: custom apps and software (below the apps; the link under the apps scrolls down to it) */
+html { scroll-behavior: smooth; }
+.home:has(.tocustom) { padding-bottom: 40px; }
+.tocustom { color: var(--soft); font-size: 15px; }
+.custom { max-width: 760px; margin: 0 auto; padding: 56px 24px 8px; border-top: 1px solid var(--line); }
+.custom h2 { margin-top: 0; font-size: clamp(26px, 5vw, 34px); }
+.custom .contact { margin-top: 24px; color: var(--soft); }
+.custom + footer.site { margin-top: 32px; }
+@media (max-width: 600px) { .custom { padding: 36px 20px 8px; } }
