@@ -976,6 +976,6 @@ html.ios-app #s-plan .pager{touch-action:pan-y}
 /* phone versions (0.2.71): no DevCard - it is for development on the PC only */
 #dev,.dev{display:none!important}
 
-/* MaKe.ai demo: the note under the full-screen phone (only where the phone frame shows) */
+/* 2MaKe.ai demo: the note under the full-screen phone (only where the phone frame shows) */
 .demo-note{display:none}
 @media (min-width:700px){.demo-note{display:block;position:fixed;left:0;right:0;bottom:12px;margin:0;padding:0 16px;text-align:center;font:13px/1.4 system-ui,sans-serif;color:#6B7570}}

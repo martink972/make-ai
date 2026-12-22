@@ -1,4 +1,4 @@
-/* MaKe.ai demo of One Day at a Time. Runs before the app.
+/* 2MaKe.ai demo of One Day at a Time. Runs before the app.
    1. The app's storage is replaced by one that lives in memory only: nothing is saved in this browser, so the demo
       never touches anyone's real app data (the app and this site share one web address), and a reload starts over.
    2. The made-up data in seed.js was made on DEMO_DAY; every date in it is moved so that day becomes today. */
