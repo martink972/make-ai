@@ -291,10 +291,11 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
 /* 2MaKe.ai VP Suite: the name in the pixel lettering of the app */
 .three .pxname { display: block; height: 32px; width: auto; max-width: 100%; }
 .applogo.pxhero .pxname { display: block; height: clamp(40px, 8vw, 58px); width: auto; max-width: calc(100% - 72px); }
-.three .nm .pxname { height: 12.4px; width: auto; }
-.three .app.vps { padding-left: 10px; padding-right: 10px; }
-.three .app.vps .nm { gap: 8px; }
-.three .app.vps .nm img { width: 26px; height: 26px; }
+.three .nm .pxname { height: 13.2px; width: auto; }
+.three .app.vps { padding-left: 6px; padding-right: 6px; }
+.three .app.vps .nm { gap: 6px; }
+.three .app.vps .nm img { width: 24px; height: 24px; }
+.three .app.vps .what { white-space: nowrap; }
 /* App Games: phone screenshots in a row */
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 26px; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(16, 24, 32, .10); }
