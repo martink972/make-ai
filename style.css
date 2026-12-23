@@ -288,3 +288,6 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
 .apps.four:has(.app.only) { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1096px; margin-left: auto; margin-right: auto; }
 .apps.four .app.only { width: 256px; }
 @media (max-width: 600px) { .apps.four .app.only { width: min(320px, 100%); } }
+/* 2MaKe.ai VP Suite: the name in the pixel lettering of the app */
+.three .pxname { display: block; height: 32px; width: auto; max-width: 100%; }
+.applogo.pxhero .pxname { display: block; height: clamp(40px, 8vw, 58px); width: auto; max-width: calc(100% - 72px); }
