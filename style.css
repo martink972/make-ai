@@ -284,3 +284,7 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
 .applogo .cmark { width: clamp(44px, 9vw, 58px); height: clamp(44px, 9vw, 58px); border-radius: 13px; font-size: clamp(20px, 4vw, 26px); }
 .applogo.name .cmark + span b { color: #1F9D6A; }
 .three .nm .cmark + span b { color: #1F9D6A; }
+/* five or more app cards: the last row stays centred */
+.apps.four:has(.app.only) { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1096px; margin-left: auto; margin-right: auto; }
+.apps.four .app.only { width: 256px; }
+@media (max-width: 600px) { .apps.four .app.only { width: min(320px, 100%); } }
