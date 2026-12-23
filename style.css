@@ -291,3 +291,7 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
 /* 2MaKe.ai VP Suite: the name in the pixel lettering of the app */
 .three .pxname { display: block; height: 32px; width: auto; max-width: 100%; }
 .applogo.pxhero .pxname { display: block; height: clamp(40px, 8vw, 58px); width: auto; max-width: calc(100% - 72px); }
+.three .nm .pxname { height: 12.4px; width: auto; }
+.three .app.vps { padding-left: 10px; padding-right: 10px; }
+.three .app.vps .nm { gap: 8px; }
+.three .app.vps .nm img { width: 26px; height: 26px; }
