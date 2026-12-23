@@ -300,3 +300,10 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 26px; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(16, 24, 32, .10); }
 @media (max-width: 700px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+/* social media under every page: the addresses are in social.js */
+.social { display: flex; justify-content: center; gap: 12px; margin: 0 0 12px; }
+.social[hidden] { display: none; }
+.social .so { display: block; line-height: 0; border: 0; opacity: .85; transition: opacity .15s, transform .15s; }
+.social .so:hover { opacity: 1; transform: translateY(-1px); text-decoration: none; }
+.social .so.off { opacity: .4; filter: grayscale(1) brightness(.8) contrast(1.4); cursor: default; }
+.social .so.off:hover { opacity: .4; transform: none; }
