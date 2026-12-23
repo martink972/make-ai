@@ -295,3 +295,7 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
 .three .app.vps { padding-left: 10px; padding-right: 10px; }
 .three .app.vps .nm { gap: 8px; }
 .three .app.vps .nm img { width: 26px; height: 26px; }
+/* App Games: phone screenshots in a row */
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 26px; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(16, 24, 32, .10); }
+@media (max-width: 700px) { .shots { grid-template-columns: repeat(2, 1fr); } }
