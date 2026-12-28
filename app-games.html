@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%2339FF88' font-family='Consolas,monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 <header class="bar"><div class="in">
@@ -29,19 +29,19 @@
   </div>
 
   <div class="shots g5">
-    <img src="img/games-1.webp" width="780" height="1688" alt="MaKe Mahjong" loading="lazy">
-    <img src="img/games-7.webp" width="780" height="1688" alt="Wordburst" loading="lazy">
-    <img src="img/games-14.webp" width="780" height="1688" alt="MaKe Challenge" loading="lazy">
-    <img src="img/games-9.webp" width="780" height="1688" alt="MaKe Snake" loading="lazy">
-    <img src="img/games-11.webp" width="780" height="1688" alt="MaKe Connect" loading="lazy">
-    <img src="img/games-13.webp" width="780" height="1688" alt="MaKe Merge" loading="lazy">
-    <img src="img/games-15.webp" width="780" height="1688" alt="MaKe Chess" loading="lazy">
-    <img src="img/games-5.webp" width="780" height="1688" alt="Quiz Climb" loading="lazy">
-    <img src="img/games-12.webp" width="780" height="1688" alt="MaKe Hexa" loading="lazy">
-    <img src="img/games-10.webp" width="780" height="1688" alt="MaKe Stack" loading="lazy">
-    <img src="img/games-8.webp" width="780" height="1688" alt="Tap to Fly" loading="lazy">
-    <img src="img/games-3.webp?v=2" width="780" height="1688" alt="The Happy Crocodile Farmer" loading="lazy">
-    <img src="img/games-6.webp?v=2" width="780" height="1688" alt="MaKe SUDOKU" loading="lazy">
+    <img src="img/games-1.webp" width="780" height="1688" alt="MaKe Mahjong" loading="lazy" data-tip="Find two tiles that look the same and tap them to make them disappear. Clear the whole board to win.">
+    <img src="img/games-7.webp" width="780" height="1688" alt="Wordburst" loading="lazy" data-name="Word Burst" data-tip="Solve small crosswords before time runs out. Be careful: a wrong word costs a heart.">
+    <img src="img/games-14.webp" width="780" height="1688" alt="MaKe Challenge" loading="lazy" data-tip="A party game for friends. One player takes on a challenge, and the others secretly guess if they will make it.">
+    <img src="img/games-9.webp" width="780" height="1688" alt="MaKe Snake" loading="lazy" data-tip="Steer the little snake to the berries. It grows as it eats, so don’t bump into your own tail or the pebbles.">
+    <img src="img/games-11.webp" width="780" height="1688" alt="MaKe Connect" loading="lazy" data-tip="Draw lines between symbols that match. The lines can’t cross, and every square must be filled.">
+    <img src="img/games-13.webp" width="780" height="1688" alt="MaKe Merge" loading="lazy" data-tip="Drop cute little creatures into the box. Two of the same kind become one bigger one. Don’t let the box get too full.">
+    <img src="img/games-15.webp" width="780" height="1688" alt="MaKe Chess" loading="lazy" data-tip="Classic chess. Play against the computer, a friend next to you or someone online, or solve chess puzzles.">
+    <img src="img/games-5.webp" width="780" height="1688" alt="Quiz Climb" loading="lazy" data-tip="Pick a topic and answer 10 questions to climb to the top. A wrong answer drops you back down.">
+    <img src="img/games-12.webp" width="780" height="1688" alt="MaKe Hexa" loading="lazy" data-tip="Place the pieces on the honeycomb board. Fill a whole line to clear it and make room for more.">
+    <img src="img/games-10.webp" width="780" height="1688" alt="MaKe Stack" loading="lazy" data-tip="Build a tall house. Tap at the right moment to drop each floor on top of the last one.">
+    <img src="img/games-8.webp" width="780" height="1688" alt="Tap to Fly" loading="lazy" data-tip="Tap to keep your paper plane in the air, and fly through the neon gates without touching anything.">
+    <img src="img/games-3.webp?v=2" width="780" height="1688" alt="The Happy Crocodile Farmer" loading="lazy" data-tip="Catch crocodiles and tap fast to wrestle them. Every win makes the farmer happier.">
+    <img src="img/games-6.webp?v=2" width="780" height="1688" alt="MaKe SUDOKU" loading="lazy" data-name="MaKe Sudoku" data-tip="Fill in the numbers 1 to 9, so that each number is used only once in every row, column and box.">
   </div>
 
 
@@ -51,8 +51,39 @@
   </div>
   <p style="margin-top:22px"><a class="btn-out" href="custom-apps.html">Want a game made? →</a></p>
 </main>
+<div class="tip" id="tip" role="tooltip" hidden><b></b><span></span></div>
 
 <footer class="site"><a href="about.html">About</a> · <a href="privacy.html?v=6">Privacy</a><div class="social" hidden></div>© 2026 2MaKe.ai</footer>
 <script src="social.js?v=2"></script>
+<script>
+// A short description of each game: follows the mouse, and comes up with a tap on a phone or with the Tab key
+(() => {
+  const tip = document.getElementById('tip'), pics = document.querySelectorAll('.shots img[data-tip]');
+  let on = null, mouse = false;
+  const place = (x, y) => { // below the point, or above it when there is no room; always inside the window
+    const w = tip.offsetWidth, h = tip.offsetHeight, W = document.documentElement.clientWidth;
+    tip.style.left = Math.max(10, Math.min(x - w / 2, W - w - 10)) + 'px';
+    tip.style.top = Math.max(10, y + 22 + h > innerHeight - 10 ? y - h - 14 : y + 22) + 'px';
+  };
+  const middle = () => { const b = on.getBoundingClientRect(); place(b.left + b.width / 2, (Math.max(b.top, 0) + Math.min(b.bottom, innerHeight)) / 2); };
+  const hide = () => { if (on) on.removeAttribute('aria-describedby'); on = null; tip.hidden = true; };
+  const show = (pic, byMouse) => {
+    hide(); on = pic; mouse = byMouse;
+    tip.firstElementChild.textContent = pic.dataset.name || pic.alt; tip.lastElementChild.textContent = pic.dataset.tip;
+    tip.hidden = false; pic.setAttribute('aria-describedby', 'tip');
+  };
+  pics.forEach((pic) => {
+    pic.tabIndex = 0;
+    pic.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; if (on !== pic || !mouse) show(pic, true); place(e.clientX, e.clientY); });
+    pic.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+    pic.addEventListener('click', () => { if (on === pic && mouse) return; if (on === pic) hide(); else { show(pic, false); middle(); } });
+    pic.addEventListener('focus', () => { if (pic.matches(':focus-visible')) { show(pic, false); middle(); } });
+    pic.addEventListener('blur', () => { if (on === pic && !mouse) hide(); });
+  });
+  document.addEventListener('click', (e) => { if (on && !e.target.closest('.shots img')) hide(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  addEventListener('scroll', () => { if (!on || mouse) return; const b = on.getBoundingClientRect(); if (b.bottom < 60 || b.top > innerHeight) hide(); else middle(); }, { passive: true });
+})();
+</script>
 </body>
 </html>
