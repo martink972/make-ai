@@ -26,3 +26,34 @@ const SOCIAL = {
     : `<a class="so" href="${u}" target="_blank" rel="noopener" title="2MaKe.ai on ${ICON[k][0]}" aria-label="2MaKe.ai on ${ICON[k][0]}">${svg(k)}</a>`)).join('');
   document.querySelectorAll('.social').forEach((el) => { el.innerHTML = links; el.hidden = !links; });
 })();
+// For our program 2DI (Web/SoMe), which shows this website in a frame and cannot see in it by itself: which page is open and which headings
+// are seen now (or the one above), so the chat there knows what you look at, and the page is loaded again where you are after a change. Does nothing for others.
+(() => {
+  const src = document.currentScript && document.currentScript.src, inside = [...(location.ancestorOrigins || [])];
+  if (window.parent === window || !src || !inside.length || !inside.every((o) => /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o))) return;
+  const root = new URL('.', src).href, to = inside[0], say = (m) => window.parent.postMessage(m, to);
+  const page = () => { const u = new URL(location.href); u.searchParams.delete('v'); return u.href.startsWith(root) ? u.href.slice(root.length) : ''; };
+  let was = '', t = 0;
+  const tell = () => {
+    const all = [...document.querySelectorAll('h1,h2,h3')].map((h) => [h, h.getBoundingClientRect()]).filter(([, b]) => b.height && b.top < innerHeight), seen = all.filter(([, b]) => b.bottom > 60);
+    const near = (seen.length ? seen.slice(0, 4) : all.slice(-1)).map(([h]) => h).map((h) => h.textContent.trim().replace(/\s+/g, ' '));
+    const m = { dev2di: 'page', page: page(), title: document.title.replace(/\s+[–-]\s+2MaKe\.ai$/, ''), near }, key = JSON.stringify(m);
+    if (key !== was) { was = key; say(m); }
+  };
+  const soon = () => { clearTimeout(t); t = setTimeout(tell, 200); };
+  tell(); addEventListener('load', soon); addEventListener('hashchange', soon); addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon);
+  // the browser keeps pages for ten minutes: another page of ours is always opened as it is online now
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target || a.origin !== location.origin || !a.href.startsWith(root)) return;
+    if (a.pathname === location.pathname && a.hash) return;
+    const u = new URL(a.href); u.searchParams.set('v', Date.now()); a.href = u.href;
+  }, true);
+  // … and pictures: everything on this page and everything that was changed is fetched again first. The browser then keeps your place on the page
+  addEventListener('message', async (e) => {
+    if (e.source !== window.parent || !e.data || e.data.dev2di !== 'reload') return;
+    say({ dev2di: 'reloading' });
+    const all = [...performance.getEntriesByType('resource').map((x) => x.name), ...(e.data.files || []).map((f) => new URL(f, root).href)].filter((u) => u.startsWith(root));
+    await Promise.race([Promise.allSettled([...new Set(all)].map((u) => fetch(u, { cache: 'reload' }))), new Promise((ok) => { setTimeout(ok, 8000); })]);
+    location.reload();
+  });
+})();
