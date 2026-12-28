@@ -327,10 +327,10 @@ footer.site .social a.so { margin: 0; padding: 0; }
 .social .so.off:hover { opacity: .4; transform: none; }
 
 /* App Games: the game's logo and what it is about, shown at the mouse (or after a tap) */
-.tip { position: fixed; z-index: 20; top: 0; left: 0; box-sizing: border-box; width: min(190px, calc(100vw - 20px)); overflow: hidden; border-radius: 10px;
-  background: #111; color: #e8eaed; font-size: 12px; line-height: 1.4; box-shadow: 0 10px 30px rgba(16, 24, 32, .28); pointer-events: none; }
+.tip { position: fixed; z-index: 20; top: 0; left: 0; box-sizing: border-box; width: min(130px, calc(100vw - 20px)); overflow: hidden; border-radius: 8px;
+  background: #111; color: #e8eaed; font-size: 11px; line-height: 1.35; box-shadow: 0 6px 20px rgba(16, 24, 32, .28); pointer-events: none; }
 .tip[hidden] { display: none; }
 .tip img { display: block; width: 100%; height: auto; }
-.tip span { display: block; padding: 7px 10px 9px; }
+.tip span { display: block; padding: 5px 8px 6px; }
 .shots img[data-tip] { -webkit-tap-highlight-color: transparent; }
 .shots img[data-tip]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
