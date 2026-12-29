@@ -1,4 +1,4 @@
-// 2MaKe.ai on social media. Write the address between the quotes to make it a link. 'soon' = shown greyed out, not a link yet.
+// MaKe.ai on social media. Write the address between the quotes to make it a link. 'soon' = shown greyed out, not a link yet.
 // An empty one is not shown.
 const SOCIAL = {
   youtube: 'https://www.youtube.com/@2MaKe-ai',
@@ -23,7 +23,7 @@ const SOCIAL = {
   const svg = (k) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${ICON[k][1]}</svg>`;
   const links = Object.entries(SOCIAL).filter(([k, u]) => u && ICON[k]).map(([k, u]) => (u === 'soon'
     ? `<span class="so off" title="${ICON[k][0]}: coming soon" aria-label="${ICON[k][0]}: coming soon">${svg(k)}</span>`
-    : `<a class="so" href="${u}" target="_blank" rel="noopener" title="2MaKe.ai on ${ICON[k][0]}" aria-label="2MaKe.ai on ${ICON[k][0]}">${svg(k)}</a>`)).join('');
+    : `<a class="so" href="${u}" target="_blank" rel="noopener" title="MaKe.ai on ${ICON[k][0]}" aria-label="MaKe.ai on ${ICON[k][0]}">${svg(k)}</a>`)).join('');
   document.querySelectorAll('.social').forEach((el) => { el.innerHTML = links; el.hidden = !links; });
 })();
 // For our program 2DI (Web/SoMe), which shows this website in a frame and cannot see in it by itself: which page is open and which headings
@@ -37,7 +37,7 @@ const SOCIAL = {
   const tell = () => {
     const all = [...document.querySelectorAll('h1,h2,h3')].map((h) => [h, h.getBoundingClientRect()]).filter(([, b]) => b.height && b.top < innerHeight), seen = all.filter(([, b]) => b.bottom > 60);
     const near = (seen.length ? seen.slice(0, 4) : all.slice(-1)).map(([h]) => h).map((h) => h.textContent.trim().replace(/\s+/g, ' '));
-    const m = { dev2di: 'page', page: page(), title: document.title.replace(/\s+[–-]\s+2MaKe\.ai$/, ''), near }, key = JSON.stringify(m);
+    const m = { dev2di: 'page', page: page(), title: document.title.replace(/\s+[–-]\s+MaKe\.ai$/, ''), near }, key = JSON.stringify(m);
     if (key !== was) { was = key; say(m); }
   };
   const soon = () => { clearTimeout(t); t = setTimeout(tell, 200); };

@@ -1,4 +1,4 @@
-/* 2MaKe.ai – shared look: white, quiet, one accent colour */
+/* MaKe.ai – shared look: white, quiet, one accent colour */
 :root {
   color-scheme: light;
   --ink: #16181b; --soft: #5b6168; --faint: #8b9198; --line: #e8eaed; --bg: #ffffff; --tint: #f7f8f9;
@@ -22,13 +22,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* top bar on inner pages */
 .bar { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); } /* stays at the top while the page scrolls */
 .bar .in { max-width: 760px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; }
-.bar .logo { width: 132px; }
+.bar .logo { width: 122px; }
 .bar nav a { color: var(--soft); font-size: 15px; }
 
 /* front page */
 .home { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 26px; padding: 40px 24px 90px; text-align: center; }
-.home .logo { width: min(340px, 84vw); }
+.home .logo { width: min(315px, 78vw); }
 .home p { margin: 0; max-width: 30rem; color: var(--soft); font-size: 18px; }
 .apps { margin-top: 18px; display: grid; gap: 12px; width: min(420px, 100%); }
 .app { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px;
@@ -216,7 +216,7 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
 .try-open { display: none; }
 @media (max-width: 600px) {
   .bar .in { padding: 12px 20px; }
-  .bar .logo { width: 116px; }
+  .bar .logo { width: 108px; }
   .bar nav a { display: block; padding: 8px 0 8px 12px; }
   main.doc { padding: 28px 20px 8px; }
   main.doc + footer.site { margin-top: 32px; }
