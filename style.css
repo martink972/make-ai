@@ -264,8 +264,8 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
   .try-open { display: block; margin: 18px 0 0; padding: 14px 20px; border-radius: 999px; background: #1F9D6A; color: #fff; font-weight: 600; text-align: center; }
   .demo-note { margin-top: 14px; }
 }
-/* a phone held sideways: the footer must not lie on top of the front page */
-@media (max-height: 560px) { .home { padding: 28px 24px 0; gap: 18px; } .home footer { position: static; padding: 14px 24px; } }
+/* a phone held sideways, or a low window: the footer must not lie on top of the front page */
+@media (max-height: 880px) { .home { padding: 28px 24px 0; gap: 18px; } .home footer { position: static; padding: 14px 24px; } }
 
 @media (max-width: 600px) {
   .shots { display: flex; gap: 16px; margin: 22px -20px 0; padding: 0 20px 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
@@ -288,27 +288,18 @@ figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(-
 .apps.four:has(.app.only) { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1096px; margin-left: auto; margin-right: auto; }
 .apps.four .app.only { width: 256px; }
 @media (max-width: 600px) { .apps.four .app.only { width: min(320px, 100%); } }
-/* 2MaKe.ai VP Suite: the name in the pixel lettering of the app */
+/* MaKe Video, MaKe Music and MaKe Graphics: the name in the pixel lettering of the apps */
 .three .pxname { display: block; height: 32px; width: auto; max-width: 100%; }
 .applogo.pxhero .pxname { display: block; height: clamp(40px, 8vw, 58px); width: auto; max-width: calc(100% - 72px); }
-.three .nm .pxname { height: 13.2px; width: auto; }
+.three .nm .pxname { height: 12px; width: auto; }
 .three .app.vps { padding-left: 6px; padding-right: 6px; }
-.three .app.vps .nm { gap: 6px; }
-.three .app.vps .nm img { width: 24px; height: 24px; }
 .three .app.vps .what { white-space: nowrap; }
-/* the five apps on one row, App Games and Custom Apps on the row under it; the cards get a little narrower on small PC screens */
-.apps.four .brk { flex: 0 0 100%; height: 0; }
-@media (max-width: 600px) { .apps.four .brk { display: none; } }
-@media (min-width: 601px) { .apps.four .brk ~ .app.only { margin-top: -18px; } }
+/* wide screens: four apps, the three MaKe programs under them, then App Games and Custom Apps. In between: 3 x 3 */
+.apps.four .brk { display: none; }
 @media (min-width: 601px) and (max-width: 1239px) { .apps.four:has(.app.only) { max-width: 804px; } }
 @media (min-width: 1240px) {
-  .apps.four:has(.app.only) { width: 100%; max-width: 1352px; }
-  .apps.four .app.only { width: min(256px, calc((100% - 72.5px) / 5)); }
-}
-@media (min-width: 1240px) and (max-width: 1420px) {
-  .three .app.only .brandlg { font-size: 19.5px; }
-  .three .app .what { font-size: 12.8px; }
-  .three .nm .pxname { height: 11px; }
+  .apps.four .brk { display: block; flex: 0 0 100%; height: 0; }
+  .apps.four .brk ~ .app.only { margin-top: -18px; }
 }
 /* App Games: phone screenshots in a row */
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 26px; }
