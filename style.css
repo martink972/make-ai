@@ -395,8 +395,9 @@ footer.site .social a.so { margin: 0; padding: 0; }
   .fit .card { padding: 1px 2px; }
 }
 
-/* Betatest: «Is it paid?» beside the way in, with its answer in a small box */
-.ways { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+/* Betatest: «Is it paid?» in a strip at the bottom of the poster, with its answer in a small box */
+.fit .btop { padding-bottom: 46px; }
+.btop .foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: center; justify-content: center; background: #111; }
 .btop .ask { position: relative; padding: 4px 11px; border: 1px solid #5b6168; border-radius: 999px; background: none; color: #c3c9ce; font: inherit; font-size: 12.5px; line-height: 1.4; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .btop .ask::after { content: ''; position: absolute; inset: -9px -5px; } /* small to look at, but still easy to hit with a finger */
 .btop .ask:hover { border-color: #39FF88; color: #39FF88; }
@@ -408,8 +409,7 @@ footer.site .social a.so { margin: 0; padding: 0; }
 .paid p + p { margin-top: 7px; }
 .paid i { position: absolute; top: -6px; width: 14px; height: 14px; border-radius: 2px; background: #fff; transform: rotate(45deg); }
 .paid.up i { top: auto; bottom: -6px; }
-@media (min-width: 860px) and (max-height: 800px) { .fit .ways { justify-content: flex-start; } }
 @media (max-width: 600px) {
-  .fit .ways { flex-wrap: nowrap; }
-  .fit .ways .send { white-space: nowrap; }
+  .fit .btop { padding-bottom: 38px; }
+  .btop .foot { height: 38px; }
 }
