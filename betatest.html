@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%2339FF88' font-family='Consolas,monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
 </head>
 <body class="fit">
 <header class="bar"><div class="in">
@@ -26,7 +26,7 @@
     <div class="say"><p class="kicker">Beta testers wanted</p>
     <h1>Do You Want to Betatest for Us?</h1>
     <p class="lead">We build apps and games at rapid speed. Play them first and tell us what you really think.</p>
-    <a class="send" href="betatest-form.html">Count me in</a></div>
+    <div class="ways"><a class="send" href="betatest-form.html">Count me in</a><button class="ask" id="paid-ask" type="button" aria-describedby="paid">Is it paid?</button></div></div>
     <div class="fan"><img src="img/games-9.webp" width="780" height="1688" alt="MaKe Snake"><img src="img/games-8.webp" width="780" height="1688" alt="Tap to Fly"><img src="img/games-16.webp" width="780" height="1688" alt="MaKe Merge"><img src="img/games-7.webp" width="780" height="1688" alt="Word Burst"><img src="img/games-12.webp" width="780" height="1688" alt="MaKe Hexa"></div>
   </div>
 
@@ -38,6 +38,38 @@
 </main>
 
 <footer class="site"><a href="about.html">About</a> · <a href="privacy.html?v=9">Privacy</a><div class="social" hidden></div>© 2026 MaKe.ai Creative Solutions</footer>
+<div class="paid" id="paid" role="tooltip" hidden>
+  <b>Not yet.</b>
+  <p>We're a start-up, and honestly, we basically have no money. So right now we can't pay our betatesters.</p>
+  <p>We aim to change that. We can't make any promises, but our goal as we grow is to treat our trusted betatesters as collaborators, and pay them well for their hard work.</p>
+  <i></i>
+</div>
 <script src="social.js?v=3"></script>
+<script>
+// «Is it paid?»: a small box by the button. Comes up when the mouse is over it, with a tap on a phone or with the Tab key
+(() => {
+  const ask = document.getElementById('paid-ask'), tip = document.getElementById('paid'), arrow = tip.querySelector('i');
+  const place = () => { // below the button, or above it when there is more room there; always inside the window
+    const b = ask.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, mid = b.left + b.width / 2;
+    const left = Math.max(10, Math.min(mid - w / 2, document.documentElement.clientWidth - w - 10));
+    const up = b.bottom + 12 + h > innerHeight - 10 && b.top > innerHeight - b.bottom;
+    tip.classList.toggle('up', up);
+    tip.style.left = left + 'px'; tip.style.top = Math.max(10, up ? b.top - h - 12 : b.bottom + 12) + 'px';
+    arrow.style.left = mid - left - 7 + 'px';
+  };
+  const show = () => { tip.hidden = false; place(); }, hide = () => { tip.hidden = true; };
+  let tap = false;
+  ask.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); });
+  ask.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+  ask.addEventListener('pointerdown', (e) => { tap = e.pointerType !== 'mouse'; });
+  ask.addEventListener('click', () => { if (tap && !tip.hidden) hide(); else show(); tap = false; });
+  ask.addEventListener('focus', () => { if (ask.matches(':focus-visible')) show(); });
+  ask.addEventListener('blur', hide);
+  document.addEventListener('click', (e) => { if (!ask.contains(e.target)) hide(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  addEventListener('scroll', () => { if (!tip.hidden) place(); }, { passive: true });
+  addEventListener('resize', () => { if (!tip.hidden) place(); });
+})();
+</script>
 </body>
 </html>
