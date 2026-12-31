@@ -45,10 +45,10 @@
 <footer class="site"><a href="about.html">About</a> · <a href="privacy.html?v=9">Privacy</a><div class="social" hidden></div>© 2026 MaKe.ai Creative Solutions</footer>
 <script src="social.js?v=3"></script>
 <script>
-// Sign-ups go through Web3Forms. The key decides which inbox they land in (it only lets forms send there; it is public by design).
-// This is the key of the bug inbox: put in a key made for contact@make-ai.no to get them there.
+// Sign-ups go to our own server, which emails them to contact@make-ai.no. If it can't take them, they go through Web3Forms instead,
+// so none are lost. The key is the one of the bug inbox (it only lets forms send there; it is public by design).
 (function () {
-  var KEY = 'ce016af4-ceb6-48e1-a037-15af1e7e563d';
+  var OWN = 'https://make-ai.no/api/betatest', KEY = 'ce016af4-ceb6-48e1-a037-15af1e7e563d';
   // a clear «sent» popup in the middle of the screen for a few seconds
   function sent() {
     var el = document.createElement('div'); el.className = 'bugok'; el.setAttribute('role', 'status');
@@ -56,6 +56,12 @@
     document.body.appendChild(el);
     requestAnimationFrame(function () { el.classList.add('on'); });
     setTimeout(function () { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 400); }, 3500);
+  }
+  function post(url, body, ms) {
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, ms);
+    return fetch(url, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message); }); })
+      .finally(function () { clearTimeout(t); });
   }
   var f = document.getElementById('beta'), note = document.getElementById('beta-note'), btn = f.querySelector('.send');
   f.addEventListener('submit', function (e) {
@@ -66,10 +72,10 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return stop('email', v('email') ? 'That email address doesn\'t look right.' : 'Please write your email address, so we can reach you.');
     if (!v('device')) return stop('device', 'Please write which phone, tablet or PC you have.');
     btn.disabled = true; note.textContent = 'Sending …';
-    var body = { access_key: KEY, subject: 'New beta tester – ' + v('name'), from_name: 'MaKe.ai website', botcheck: f.elements.botcheck.checked,
-      name: v('name'), email: v('email'), replyto: v('email'), 'Tests on': v('device'), 'Wants to test': v('want'), 'Anything else': v('more') || '–', 'From': 'Website (betatest-form.html)' };
-    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message); }); })
+    var own = { name: v('name'), email: v('email'), device: v('device'), want: v('want'), more: v('more'), botcheck: f.elements.botcheck.checked };
+    var body = { access_key: KEY, subject: 'New beta tester – ' + own.name, from_name: 'MaKe.ai website', botcheck: own.botcheck,
+      name: own.name, email: own.email, replyto: own.email, 'Tests on': own.device, 'Wants to test': own.want, 'Anything else': own.more || '–', 'From': 'Website (betatest-form.html)' };
+    post(OWN, own, 10000).catch(function () { return post('https://api.web3forms.com/submit', body, 30000); })
       .then(function () { f.reset(); note.textContent = 'Thanks! We have got your details.'; sent(); })
       .catch(function () { note.innerHTML = 'Couldn\'t send right now. Try again, or write to <a href="mailto:contact@make-ai.no?subject=I%20want%20to%20betatest">contact@make-ai.no</a>.'; })
       .then(function () { btn.disabled = false; });
