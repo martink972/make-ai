@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%2339FF88' font-family='Consolas,monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="style.css?v=54">
 </head>
 <body class="fit">
 <header class="bar"><div class="in">
@@ -51,7 +51,7 @@
   const ask = document.getElementById('paid-ask'), tip = document.getElementById('paid'), arrow = tip.querySelector('i');
   const place = () => { // below the button, or above it when there is more room there; always inside the window
     const b = ask.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, mid = b.left + b.width / 2;
-    const left = Math.max(10, Math.min(mid - w / 2, document.documentElement.clientWidth - w - 10));
+    const left = Math.max(10, Math.min(mid - w / 2, document.body.clientWidth - w - 10));
     const up = b.bottom + 12 + h > innerHeight - 10 && b.top > innerHeight - b.bottom;
     tip.classList.toggle('up', up);
     tip.style.left = left + 'px'; tip.style.top = Math.max(10, up ? b.top - h - 12 : b.bottom + 12) + 'px';
