@@ -46,7 +46,7 @@
 <script src="social.js?v=3"></script>
 <script>
 // Sign-ups go through Web3Forms. The key decides which inbox they land in (it only lets forms send there; it is public by design).
-// This is the key of the bug inbox: put in a key made for contact@2make-ai.com to get them there.
+// This is the key of the bug inbox: put in a key made for contact@make-ai.no to get them there.
 (function () {
   var KEY = 'ce016af4-ceb6-48e1-a037-15af1e7e563d';
   // a clear «sent» popup in the middle of the screen for a few seconds
@@ -71,7 +71,7 @@
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message); }); })
       .then(function () { f.reset(); note.textContent = 'Thanks! We have got your details.'; sent(); })
-      .catch(function () { note.innerHTML = 'Couldn\'t send right now. Try again, or write to <a href="mailto:contact@2make-ai.com?subject=I%20want%20to%20betatest">contact@2make-ai.com</a>.'; })
+      .catch(function () { note.innerHTML = 'Couldn\'t send right now. Try again, or write to <a href="mailto:contact@make-ai.no?subject=I%20want%20to%20betatest">contact@make-ai.no</a>.'; })
       .then(function () { btn.disabled = false; });
   });
 })();
