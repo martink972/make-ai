@@ -326,7 +326,7 @@ footer.site .social a.so { margin: 0; padding: 0; }
 .shots img[data-tip] { -webkit-tap-highlight-color: transparent; }
 .shots img[data-tip]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* Betatest: the dark top with the games in a fan, the address at the end, and the way in from the front page */
+/* Betatest: the dark top with the games in a fan, and the way in from the front page */
 .btop { position: relative; overflow: hidden; padding: 44px 32px 0; border-radius: 26px; text-align: center; color: #fff;
   background: radial-gradient(90% 60% at 50% 100%, rgba(57, 255, 136, .28), transparent 70%), #111; }
 .btop .kicker { color: #39FF88; }
@@ -341,15 +341,13 @@ footer.site .social a.so { margin: 0; padding: 0; }
 .fan img:nth-child(3) { z-index: 2; }
 .fan img:nth-child(4) { transform: translateY(14px) rotate(6deg); z-index: 1; }
 .fan img:nth-child(5) { transform: translateY(46px) rotate(12deg); }
-.bjoin { margin-top: 56px; padding: 34px 20px; border-radius: 22px; background: #111; color: #c3c9ce; text-align: center; }
-.bjoin h2 { margin: 0 0 6px; color: #fff; }
-.bjoin p { margin: 0 0 4px; }
-.bjoin .addr { color: #39FF88; font-size: clamp(19px, 5.4vw, 26px); font-weight: 700; }
+.grid.three { grid-template-columns: repeat(3, 1fr); margin-top: 24px; }
 .bcall { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; padding: 12px 24px; border-radius: 22px; background: #111; color: #fff; font-size: 15px; }
 .bcall span { color: #39FF88; }
 .bcall:hover { text-decoration: none; box-shadow: 0 6px 24px rgba(16, 24, 32, .22); }
 @media (max-width: 600px) {
   .btop { padding: 30px 18px 0; border-radius: 22px; }
+  .grid.three { grid-template-columns: 1fr; }
   .fan { height: 180px; margin-top: 30px; }
   .fan img { width: 104px; margin: 0 -17px; border-radius: 13px; }
   .bcall { width: min(320px, 100%); }
