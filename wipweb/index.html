@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaKe.ai</title>
+<meta name="description" content="MaKe.ai – Complex Solutions, Simple to Use.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../make-ai-icon.svg?5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f7f5;--ink:#10201a;--soft:#4c5f56;--green:#0d3b24;--lit:#51ee87;--mint:#d3f3de;--line:#d3ddd7;--r:28px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}a{color:inherit}h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(42px,5vw,80px)}h2{font-size:clamp(34px,4.2vw,60px)}
+h3{font-weight:500;font-size:clamp(23px,2vw,29px);line-height:1.15;letter-spacing:-.02em}
+.w{width:min(1280px,100% - 2*clamp(18px,4vw,56px));margin-inline:auto}section{padding-block:clamp(64px,8vw,128px)}
+.b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:var(--green);color:#fff;text-decoration:none;font-weight:500;transition:background .2s}.b:hover{background:#15603a}
+.b.o{background:#fff;color:var(--green)}.b.o:hover{background:var(--mint)}
+.t{font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}.t:hover{color:#15803d}
+:focus-visible{outline:3px solid #1f9d5a;outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:rgb(244 247 245/.94);border-bottom:1px solid transparent}
+header .w{display:flex;align-items:center;gap:32px;height:76px}header img{width:142px;height:auto}
+nav{display:flex;gap:28px;margin-inline:auto}nav a{text-decoration:none;font-size:16px;padding:10px 0}nav a:hover{color:#15803d}header .b{min-height:44px;font-size:16px;padding:0 20px;white-space:nowrap}
+.hero{position:relative;padding:0;height:min(760px,calc(100vh - 76px));min-height:560px;overflow:hidden}
+.hero>img{position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:12% 45%;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 30%),linear-gradient(0deg,transparent,#000 16%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 2%,#000 30%),linear-gradient(0deg,transparent,#000 16%);mask-composite:intersect}
+.hero .w{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px}
+.hero h1{max-width:8em}.hero p{max-width:21em;font-size:20px;color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:12px}
+.pan{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:52px}
+.pan a{position:relative;height:600px;border-radius:var(--r);overflow:hidden;padding:32px;text-decoration:none;display:flex;flex-direction:column;gap:12px;background:#fff}
+.pan a>p{max-width:24em}.pan a>*{position:relative}.pan img{position:absolute;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pan a:hover img{transform:translateY(-12px)}
+.pan .p1{background:var(--green);color:#fff}.pan .p1 p{color:#bfe3cd}.pan .p3{background:var(--mint)}
+.ph{border-radius:26px;border:6px solid #101614;box-shadow:0 30px 50px rgb(8 32 20/.28)}
+.nums{background:#fff;padding-block:clamp(48px,5vw,80px)}.nums ul{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.nums b{display:block;font-weight:500;font-size:clamp(54px,6.4vw,96px);line-height:1;letter-spacing:-.05em;color:#15803d;margin-bottom:10px}.nums li{color:var(--soft);font-size:16px;line-height:1.4}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 20px}.tabs button{display:flex;align-items:center;gap:12px;font:500 17px Onest,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:20px;padding:10px 22px 10px 10px;cursor:pointer;min-height:64px}
+.tabs img{width:44px;height:44px;border-radius:12px}.tabs [aria-selected=true]{background:var(--green);color:#fff}
+.show{background:var(--green);color:#fff;border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.show[hidden]{display:none}
+.show>div{padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}.show p{color:#c9e6d4}.show ul{display:grid;gap:8px;margin-bottom:auto}.show li{padding-left:24px;position:relative}.show li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border:solid var(--lit);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.show>img{width:100%;height:100%;min-height:480px;object-fit:cover;object-position:left top;border-radius:20px 0 0 0;margin-top:44px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}.apps a{background:#fff;border-radius:var(--r);padding:28px 26px 0;text-decoration:none;height:560px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.apps p{color:var(--soft);font-size:16px}.apps small{font-size:14px;color:#15803d;font-weight:500}.apps .ph{width:82%;margin:18px auto 0;flex:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.apps a:hover .ph{transform:translateY(-14px)}
+.radio{margin:18px -26px 0;flex:1;background:#101614;color:#e8efe9;padding:24px 26px;font:15px/1.5 Consolas,monospace}.radio span{display:block;margin-bottom:12px}.radio i{color:#8fa79a}.radio u{color:#ffd65c;text-decoration:none}
+.games{background:var(--green);color:#fff}.games .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}.games .top p{color:#bfe3cd;max-width:30em}
+.shelf{display:flex;gap:18px;overflow-x:auto;padding:44px max(18px,calc((100vw - 1280px)/2)) 30px;scroll-snap-type:x proximity;scrollbar-color:#51ee87 #0d3b24;scroll-padding-inline:max(18px,calc((100vw - 1280px)/2))}
+.shelf a{flex:0 0 228px;scroll-snap-align:start;text-decoration:none;font-weight:500}.shelf img{border-radius:24px;width:228px;height:auto;margin-bottom:14px;transition:transform .3s}.shelf a:hover img{transform:translateY(-6px)}
+.how{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(32px,6vw,96px)}.how>div{display:flex;flex-direction:column;align-items:flex-start;gap:24px;position:sticky;top:120px;align-self:start}.how>div p{color:var(--soft)}
+.how li{display:grid;grid-template-columns:76px 1fr;padding:30px 0;border-top:1px solid var(--line)}.how li:last-child{border-bottom:1px solid var(--line)}.how li>b{font-weight:500;font-size:40px;line-height:1;color:#15803d;letter-spacing:-.04em}.how li p{color:var(--soft);margin-top:8px;max-width:34em}
+.us{padding-top:0}.us .w{display:grid;grid-template-columns:1.5fr 1fr;background:#fff;border-radius:var(--r);overflow:hidden}.us img{width:100%;height:100%;object-fit:cover}.us .w>div{padding:clamp(28px,3.6vw,54px);display:flex;flex-direction:column;gap:20px;justify-content:center}.us p{color:var(--soft)}.us small{font-size:14px;line-height:1.45;color:var(--soft)}
+.end{background:var(--lit);color:#07210f}.end .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}.end .w>div{display:flex;flex-direction:column;align-items:flex-start;gap:20px}.end p{max-width:30em;font-size:18px}.end .b{margin-top:auto}
+footer{background:#07160e;color:#b9cdc1;padding-block:52px;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center}footer img{width:150px;height:auto;margin-right:auto}footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}footer p{width:100%;font-size:14px;color:#8fa79a}
+@media(max-width:1060px){nav{display:none}header .b{margin-left:auto}.pan{grid-template-columns:1fr 1fr}.pan .p1{grid-column:1/-1;height:460px}.apps{grid-template-columns:1fr 1fr}.show{grid-template-columns:1fr}.show>img{min-height:0;height:auto;aspect-ratio:16/10;margin:0 0 0 28px;width:calc(100% - 28px)}.nums ul{grid-template-columns:repeat(3,1fr)}.us .w{grid-template-columns:1fr}.hero{height:auto;min-height:0}.hero>img{position:static;width:100%;height:clamp(330px,56vw,560px);object-position:38% 40%;-webkit-mask-composite:initial;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}.hero{display:flex;flex-direction:column-reverse}.hero .w{height:auto;padding-block:38px 6px;gap:20px}.hero h1{max-width:12em}}
+@media(max-width:700px){header .w{height:66px}header img{width:118px}.hero p{font-size:18px}
+.pan,.apps,.how,.end .w{grid-template-columns:1fr}.pan a,.pan .p1{height:500px;grid-column:auto;padding:26px}.nums ul{grid-template-columns:1fr 1fr}.how>div{position:static}.how li{grid-template-columns:54px 1fr}.tabs button{width:100%}.end .b{margin-top:6px}.shelf a{flex-basis:190px}.shelf img{width:190px}}
+.m{display:none}@media(max-width:1060px){.m{display:block;position:relative;border:0}.m summary{display:flex;align-items:center;min-height:44px;padding:0 6px;font-size:16px;font-weight:600;cursor:pointer;list-style:none}.m summary::-webkit-details-marker{display:none}.m summary::after{display:none}.m div{position:absolute;right:0;top:56px;width:220px;background:#fff;border-radius:18px;padding:10px 20px;box-shadow:0 20px 50px rgb(0 20 12/.3)}.m div a{display:block;padding:12px 0;text-decoration:none;font-weight:500}.m div a:hover{color:#15803d}header .w{gap:12px}.m{order:3}header .b,header nav .g{white-space:nowrap}}@media(max-width:600px){header .b,header nav{display:none}.m{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="./" aria-label="MaKe.ai home"><img src="../make-ai-logo.svg?7" width="1638" height="416" alt="MaKe.ai"></a>
+<nav aria-label="Main"><a href="#make">What we make</a><a href="#studio">Studio</a><a href="#apps">Apps</a><a href="#games">Games</a><a href="#how">How we work</a><a href="#us">About us</a></nav><details class="m"><summary>Menu</summary><div><a href="#make">What we make</a><a href="#studio">Studio</a><a href="#apps">Apps</a><a href="#games">Games</a><a href="#how">How we work</a><a href="#us">About us</a></div></details>
+<a class="b" href="#start">Start a project</a></div></header>
+<main>
+<section class="hero"><img src="keyboard.webp" width="2000" height="1250" alt="A white keyboard where the MaKe.ai key is lit in green, among keys with our app icons" fetchpriority="high">
+<div class="w"><h1>Complex solutions, simple to use</h1><p>We are two brothers in Norway who build apps, games and creative software with the latest AI. And we can build yours.</p><div class="row"><a class="b" href="#start">Start a project</a><a class="b o" href="#make">See what we make</a></div></div></section>
+
+<section id="make"><div class="w"><h2>Something for you, or something only for you</h2>
+<div class="pan">
+<a class="p1" href="#how"><h3>Custom apps and software</h3><p>An app or a program that doesn't exist yet? We build it: for iPhone and Android, for Windows, or for the browser.</p><img class="ph" src="../img/isklart-cal.webp" style="width:250px;left:34%;top:210px" alt="Isklart on a phone"><img class="ph" src="../img/hearing-home.webp" style="width:220px;left:calc(34% + 200px);top:290px" alt="MaKe Hearing on a phone"></a>
+<a href="#studio"><h3>Studio software</h3><p>Film, music and graphics, made by saying what you want.</p><img src="../img/mgr-main.webp" style="width:760px;max-width:none;left:32px;top:210px;border-radius:14px" alt="MaKe Graphics with a logo being designed"></a>
+<a class="p3" href="#games"><h3>Games</h3><p>Quick to learn, fun to come back to. On phones and tablets.</p><img class="ph" src="../img/games-3.webp" style="width:72%;left:14%;top:200px" alt="The Happy Crocodile Farmer on a phone"></a>
+</div></div></section>
+
+<section class="nums"><div class="w"><ul><li><b>13</b>games for phones and tablets</li><li><b>4</b>apps and programs you can use</li><li><b>3</b>studio programs of our own</li><li><b>20</b>languages in MaKe Hearing</li><li><b>2</b>brothers behind all of it</li></ul></div></section>
+
+<section id="studio"><div class="w"><h2>A studio you talk to</h2>
+<div class="tabs" role="tablist" aria-label="Studio programs"></div><div id="shows"></div></div></section>
+
+<section id="apps" style="padding-top:0"><div class="w"><h2>Apps for real, everyday needs</h2><div class="apps">
+<a href="../one-day.html"><small>Alpha</small><h3>One Day at a Time</h3><p>Training and meals built around your goal, and adjusted to how your body is doing today.</p><img class="ph" src="oneday.webp" alt="One Day at a Time on a phone"></a>
+<a href="../isklart.html"><small>Alpha</small><h3>Isklart</h3><p>Figure skating in one place: competitions, start times, results and rankings.</p><img class="ph" src="../img/isklart-comp.webp" alt="A competition in Isklart"></a>
+<a href="../hearing.html"><small>Alpha</small><h3>MaKe Hearing</h3><p>A calm companion for people who live with hearing loss or tinnitus.</p><img class="ph" src="../img/hearing-relief.webp" alt="Tinnitus Lab in MaKe Hearing"></a>
+<a href="../vpilot-transcriber.html"><small>Beta</small><h3>vPilot Transcriber</h3><p>The VATSIM radio as live text, while it is spoken. For Windows.</p><div class="radio"><span><u>Nordic 4BC</u>, Oslo Approach, descend flight level 90, QNH 1013.</span><span>Descend flight level 90, QNH 1013, <u>Nordic 4BC</u>.</span><span><u>Nordic 4BC</u>, turn left heading 230, cleared ILS runway 19R.</span><span><i>Left heading 230, cleared ILS…</i></span></div></a>
+</div></div></section>
+
+<section class="games" id="games"><div class="w top"><div><h2>Made to play</h2></div><p>Easy to start, with something new to come back to. Thirteen games so far. <a class="t" href="../app-games.html">See all games</a></p></div><div class="shelf" tabindex="0" aria-label="Our games"></div></section>
+
+<section id="how"><div class="w how"><div><h2>How your app gets made</h2><p>You need no technical knowledge. You know what it should do, and we make it simple to use.</p><a class="b" href="#start">Tell us your idea</a></div>
+<ol><li><b>1</b><div><h3>Tell us what you need</h3><p>In your own words. A sketch, an app you like or just a problem you want gone is enough.</p></div></li><li><b>2</b><div><h3>See it early</h3><p>We build quickly with the latest AI, so there is something to look at and press on from the start.</p></div></li><li><b>3</b><div><h3>Follow it on your own page</h3><p>You get a private page with the newest test version on the phone you choose, and a chat with us beside it.</p></div></li><li><b>4</b><div><h3>Say what should change</h3><p>We change it while you watch. Every version is kept, so you can always go back.</p></div></li><li><b>5</b><div><h3>It goes live when it's right</h3><p>Nothing reaches your users before it has been tested and approved.</p></div></li></ol></div></section>
+
+<section class="us" id="us"><div class="w"><img src="../about-us.webp?v=3" width="1672" height="941" alt="Cartoon: two brothers working side by side at their computers, with a small robot on the desk and northern lights outside the window" loading="lazy"><div><h2>Martin and Kent</h2><p>MaKe.ai is two brothers, Martin and Kent Kirkhaug. Between us we have backgrounds in IT, education and many kinds of creative work, and we bring all of it into every app.</p><p>We work with AI from Anthropic, OpenAI and xAI, and with local language models via Hugging Face.</p><small>The names belong to their owners. MaKe.ai is not affiliated with or endorsed by these companies.</small></div></div></section>
+
+<section class="end" id="start"><div class="w"><div><h2>Have an idea for an app?</h2><p>Write a few lines about what it should do and who it is for.</p><a class="b" href="mailto:contact@2make-ai.com?subject=An%20idea%20for%20an%20app">Write to us</a></div><div><h2>Want to try things first?</h2><p>We need people who play our new games and apps before everyone else, push every button and tell us what they really think.</p><a class="b" href="../betatest.html">Become a beta tester</a></div></div></section>
+</main>
+<footer><div class="w"><img src="../make-ai-logo.svg?7" width="1638" height="416" alt="MaKe.ai"><a href="../about.html">About</a><a href="../privacy.html?v=9">Privacy</a><a href="https://www.youtube.com/@2MaKe-ai" target="_blank" rel="noopener">YouTube</a><p>© 2027 MaKe.ai Creative Solutions. This is a test version of our website.</p></div></footer>
+<script>
+{const $=s=>document.querySelector(s);
+const S=[['video','MaKe Video','From an idea to a finished film','Describe the film you want. AI writes the script, casts the characters, makes the storyboard and shoots it, with voices, music and sound. You direct every shot.',['Ten steps in one window','The same people in every shot','Natural voice-over, also in Norwegian'],'mvi-shooting','Shooting a film in MaKe Video'],
+['music','MaKe Music','Songs, film music and voices','Say what you want to hear, and a draft is ready to play soon after. Mark the part you want different, and the rest stays exactly as it was.',['Songs with vocals and lyrics','Music that lands on the cuts in your video','Saves as MP3, WAV and FLAC'],'mmu-main','A piece of music in MaKe Music'],
+['graphics','MaKe Graphics','Logos, posters and pictures','Ask for one logo or twenty. Pick the one you like and say what should be different, or draw on the picture to show it.',['Many ideas at once','New colours, same design','PNG, PDF, SVG and more'],'mgr-all','Twenty logo drafts in MaKe Graphics']];
+$('.tabs').innerHTML=S.map((s,i)=>`<button role="tab" id="tab-${s[0]}" aria-controls="show-${s[0]}" aria-selected="${!i}"><img src="../img/make-${s[0]}-icon.png" alt="">${s[1]}</button>`).join('');
+$('#shows').innerHTML=S.map((s,i)=>`<div class="show" role="tabpanel" id="show-${s[0]}" aria-labelledby="tab-${s[0]}" ${i?'hidden':''}><div><h3>${s[2]}</h3><p>${s[3]}</p><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul><a class="b o" href="../make-${s[0]}.html">More about ${s[1]}</a></div><img src="../img/${s[5]}.webp" width="1600" height="900" alt="${s[6]}"></div>`).join('');
+const tabs=[...document.querySelectorAll('[role=tab]')],shows=[...document.querySelectorAll('.show')];
+tabs.forEach((t,i)=>{t.onclick=()=>tabs.forEach((o,n)=>{o.setAttribute('aria-selected',n==i);shows[n].hidden=n!=i});t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}}});
+$('.shelf').innerHTML=[[15,'MaKe Chess'],[9,'MaKe Snake'],[3,'The Happy Crocodile Farmer'],[8,'Tap to Fly'],[16,'MaKe Merge'],[5,'Quiz Climb'],[1,'MaKe Mahjong'],[7,'Wordburst'],[14,'MaKe Challenge'],[10,'MaKe Stack'],[6,'MaKe SUDOKU'],[12,'MaKe Hexa'],[11,'MaKe Connect']].map(g=>`<a href="../app-games.html"><img src="../img/games-${g[0]}.webp" width="780" height="1688" loading="lazy" alt="">${g[1]}</a>`).join('');}
+</script>
+<script>document.querySelectorAll('.m a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
+</body></html>
