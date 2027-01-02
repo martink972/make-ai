@@ -3,69 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Submit Bug Report – One Day at a Time – MaKe.ai</title>
-<meta name="description" content="Report a bug in One Day at a Time.">
+<title>Report a Bug – MaKe.ai</title>
+<meta name="description" content="Report a bug in one of our apps, or on this website.">
 <link rel="icon" type="image/svg+xml" href="make-ai-icon.svg?5">
 <link rel="stylesheet" href="style.css?v=56">
+<style>.form [hidden]{display:none!important}.pick{justify-self:start;font:inherit;font-size:15px;font-weight:600;padding:9px 20px;border:1px solid #cfd6da;border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}.pv{display:flex;align-items:center;gap:14px}.pv img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #cfd6da}</style>
 </head>
 <body>
 <header class="bar"><div class="in">
   <a href="./" aria-label="MaKe.ai home">
     <img class="logo" src="make-ai-logo.svg?7" width="1638" height="416" alt="MaKe.ai">
   </a>
-  <nav><a href="one-day.html#support">← Support</a></nav>
+  <nav><a id="back" href="./">← Home</a></nav>
 </div></header>
 
 <main class="doc">
-  <p class="kicker">One Day at a Time</p>
-  <h1>Submit Bug Report</h1>
+  <p class="kicker">Support</p>
+  <h1>Report a Bug</h1>
   <p class="lead">Something not working as it should? Tell us what happened, and we'll look into it.</p>
 
-  <form class="form" id="bug">
+  <form class="form" id="bug" novalidate>
     <div class="two">
-      <label>Your email <small>so we can reply</small><input type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
-      <label>Phone<select name="phone"><option>Android</option><option>iPhone</option></select></label>
+      <label>What is it about?<select name="app"><option value="">Choose …</option></select></label>
+      <label>Your email <small>if you want an answer</small><input type="email" name="email" autocomplete="email" maxlength="200" placeholder="you@example.com"></label>
     </div>
-    <div class="two">
-      <label>App version <small>top right in the app, e.g. Alpha 0.2.115</small><input type="text" name="version" placeholder="Alpha 0.2.115"></label>
-      <label>Watch <small>if any</small><input type="text" name="watch" placeholder="e.g. Garmin Forerunner 265"></label>
+    <label data-for="other">Which app or game?<input type="text" name="which" maxlength="80"></label>
+    <div class="two" data-for="day hearing isklart other">
+      <label>Phone or tablet<select name="phone"><option>Android</option><option>iPhone</option><option value="iPad">iPad</option></select></label>
+      <label>App version <small>if you can find it</small><input type="text" name="version" maxlength="40" placeholder="e.g. Alpha 0.2.115"></label>
     </div>
-    <label>What happened?<textarea name="what" placeholder="Describe the problem"></textarea></label>
-    <label>How can we see it ourselves? <small>the steps, one by one</small><textarea name="steps" placeholder="1. Open the app&#10;2. Tap …&#10;3. …"></textarea></label>
+    <label data-for="day">Watch <small>if any</small><input type="text" name="watch" maxlength="80" placeholder="e.g. Garmin Forerunner 265"></label>
+    <div class="two" data-for="vpilot">
+      <label>Windows <small>the version on your PC</small><select name="windows"><option>Windows 11</option><option>Windows 10</option></select></label>
+      <label>Program version <small>in the title bar</small><input type="text" name="pversion" maxlength="40" placeholder="e.g. 0.2.0"></label>
+    </div>
+    <label>What happened?<textarea name="what" maxlength="2500" placeholder="Describe the problem"></textarea></label>
+    <label>How can we see it ourselves? <small>the steps, one by one, if you can</small><textarea name="steps" maxlength="1200" placeholder="1. Open the app&#10;2. Tap …&#10;3. …"></textarea></label>
+    <button class="pick" type="button" id="pick">Add a picture</button><input type="file" id="file" accept="image/*" hidden>
+    <div class="pv" id="pv" hidden><img alt="The picture you chose"><button class="pick" type="button" id="nopic">Remove the picture</button></div>
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="send" type="submit">Send Report</button>
-    <p class="small" id="bug-note" style="margin:0" aria-live="polite">Your report goes straight to our bug inbox.</p>
+    <p class="small" id="bug-note" style="margin:0" aria-live="polite">Your report goes straight to us. We also get your screen size, browser and language. <a href="privacy.html?v=10">Privacy</a></p>
   </form>
 </main>
 
-<footer class="site"><a href="about.html">About</a> · <a href="privacy.html?v=9">Privacy</a><div class="social" hidden></div>© 2026 MaKe.ai Creative Solutions</footer>
+<footer class="site"><a href="about.html">About</a> · <a href="privacy.html?v=10">Privacy</a> · <a href="bug-report.html">Report a bug</a><div class="social" hidden></div>© 2026 MaKe.ai Creative Solutions</footer>
 <script src="social.js?v=3"></script>
 <script>
-// Reports go through Web3Forms to MaKe.ai's bug inbox (the key only lets forms send to that inbox; it is public by design).
+// Reports go to our own server (app/reports in 2DI), and 2DI shows each one with its project. Only apps that have a page on this website are
+// in the list. Link here with ?app=day, hearing, isklart, vpilot or site to have it chosen. On a PC while it is made, nothing is sent.
 (function () {
+  var API = 'https://make-ai.no/reports/new', SITE = 'martink972/make-ai';
+  var APPS = { day: ['One Day at a Time', 'martink972/One-Day-At-A-Time', 'one-day.html'], hearing: ['MaKe Hearing', 'martink972/MaKe-Hearing', 'hearing.html'], isklart: ['Isklart', 'martink972/isklart-preview', 'isklart.html'],
+    vpilot: ['vPilot Transcriber', 'martink972/vPilot-Transcriber', 'vpilot-transcriber.html'], other: ['Another app or game', SITE], site: ['This website', SITE] };
+  var DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !window.BUG_API;
+  var $ = function (id) { return document.getElementById(id); }, f = $('bug'), E = f.elements, note = $('bug-note'), btn = f.querySelector('.send'), pic = '', key = '';
+  Object.keys(APPS).forEach(function (k) { E.app.add(new Option(APPS[k][0], k)); });
+  function fit() { f.querySelectorAll('[data-for]').forEach(function (e) { e.hidden = e.dataset.for.split(' ').indexOf(E.app.value) < 0; }); }
+  var asked = new URLSearchParams(location.search).get('app');
+  if (Object.prototype.hasOwnProperty.call(APPS, asked || '')) { E.app.value = asked; if (APPS[asked][2]) { $('back').href = APPS[asked][2]; $('back').textContent = '← ' + APPS[asked][0]; } }
+  if (/iPhone/.test(navigator.userAgent)) E.phone.value = 'iPhone'; else if (/iPad/.test(navigator.userAgent)) E.phone.value = 'iPad';
+  E.app.onchange = fit; fit(); addEventListener('pageshow', fit);
+  // the picture is made smaller here, and what the phone wrote in it (where and when it was taken) is not sent
+  function picture(d) { pic = d; $('pv').hidden = !d; $('pick').hidden = !!d; if (d) $('pv').querySelector('img').src = d; $('file').value = ''; }
+  $('pick').onclick = function () { $('file').click(); }; $('nopic').onclick = function () { picture(''); };
+  $('file').onchange = function () {
+    var file = $('file').files[0]; if (!file) return;
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var out = '';
+      [[1600, .8], [1200, .7], [900, .6]].some(function (t) {
+        var k = Math.min(1, t[0] / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'), g;
+        c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL('image/jpeg', t[1]); return out.length < 1200000;
+      });
+      URL.revokeObjectURL(url); picture(out.length < 1200000 ? out : ''); note.textContent = pic ? '' : 'That picture can\'t be used. Try another one.';
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); picture(''); note.textContent = 'That picture can\'t be used. Try another one.'; };
+    img.src = url;
+  };
   // a clear «sent» popup in the middle of the screen for a few seconds
   function sent() {
     var el = document.createElement('div'); el.className = 'bugok'; el.setAttribute('role', 'status');
     el.innerHTML = '<div><span class="bk">✓</span><b>Report sent</b><small>Thanks! We\'ll look at it as soon as we can.</small></div>';
-    document.body.appendChild(el);
-    requestAnimationFrame(function () { el.classList.add('on'); });
+    document.body.appendChild(el); requestAnimationFrame(function () { el.classList.add('on'); });
     setTimeout(function () { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 400); }, 3500);
-  }  var f = document.getElementById('bug'), note = document.getElementById('bug-note'), btn = f.querySelector('.send');
+  }
   f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = function (n) { return (f.elements[n].value || '').trim(); };
-    if (!v('what')) { note.textContent = 'Please describe what happened.'; f.elements.what.focus(); return; }
-    if (v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) { note.textContent = 'That email address doesn\'t look right.'; return; }
+    e.preventDefault(); if (btn.disabled) return;
+    var v = function (n) { return E[n].closest('[hidden]') ? '' : (E[n].value || '').trim(); };
+    var stop = function (n, t) { note.textContent = t; E[n].focus(); };
+    if (!v('app')) return stop('app', 'Choose what it is about.');
+    if (v('app') === 'other' && !v('which')) return stop('which', 'Write which app or game it is.');
+    if (v('email') && !/^[^\s@<>,;:"']{1,64}@[^\s@<>,;:"']{1,120}\.[^\s@<>,;:"']{2,24}$/.test(v('email'))) return stop('email', 'That email address doesn\'t look right.');
+    if (v('what').length < 3) return stop('what', 'Please describe what happened.');
+    if (E.botcheck.checked) return;
+    var more = [v('which') && 'App: ' + v('which'), v('watch') && 'Watch: ' + v('watch'), v('steps') && 'Steps:\n' + v('steps')].filter(Boolean).join('\n\n');
+    key = key || Array.from(crypto.getRandomValues(new Uint8Array(16)), function (n) { return n.toString(16).padStart(2, '0'); }).join('');  // the same one when it is tried again: the server takes it once
+    var body = { app: APPS[v('app')][1], key: key, what: v('what') + (more ? '\n\n' + more : ''), mail: v('email'), pic: pic.split(',')[1] || '', name: 'MaKe.ai website', ver: v('version') || v('pversion').replace(/^(?=\d)/, 'Beta '),
+      screen: innerWidth + ' x ' + innerHeight, phone: v('windows') || v('phone') || navigator.userAgent.slice(0, 300), lang: (navigator.language || 'en').slice(0, 2).toLowerCase() };
     btn.disabled = true; note.textContent = 'Sending …';
-    var body = { access_key: 'ce016af4-ceb6-48e1-a037-15af1e7e563d', subject: 'Bug report from the website – ' + (v('version') || 'version not given'),
-      from_name: 'MaKe.ai website', botcheck: f.elements.botcheck.checked, 'What happened': v('what'), 'Steps': v('steps') || '–',
-      'From': 'Website (bug-report.html)', 'Phone': v('phone'), 'App version': v('version') || '–', 'Watch': v('watch') || '–' };
-    if (v('email')) { body.email = v('email'); body.replyto = v('email'); }
-    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message); }); })
-      .then(function () { f.reset(); note.textContent = 'Thanks! Your report has been sent.'; sent(); })
-      .catch(function () { note.textContent = 'Couldn\'t send right now. Check your connection and try again.'; })
-      .then(function () { btn.disabled = false; });
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 30000);
+    (DEMO ? Promise.resolve() : fetch(window.BUG_API || API, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error); }); }))
+      .then(function () { var a = E.app.value; f.reset(); E.app.value = a; fit(); picture(''); key = ''; note.textContent = 'Thanks! Your report has been sent.'; sent(); },
+        function () { note.textContent = 'Couldn\'t send right now. What you wrote is still here: try again in a little while.'; })
+      .then(function () { clearTimeout(timer); btn.disabled = false; });
   });
 })();
 </script>
