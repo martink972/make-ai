@@ -39,9 +39,9 @@ input,textarea{width:100%;font:400 18px/1.45 Onest,system-ui,sans-serif;color:#f
 <footer><div class="w"><img src="../make-ai-logo.svg?8" width="1638" height="416" alt="MaKe.ai"><a href="../about.html">About</a><a href="../privacy.html?v=10">Privacy</a><a href="../bug-report.html">Report a bug</a><div class="social" hidden></div><p>© 2027 MaKe.ai Creative Solutions. This is a test version of our website.</p></div></footer>
 <script src="sky.js?v=1"></script>
 <script>
-// Ideas go to our own server, which emails them to contact@make-ai.no. If it can't take them, they go through Web3Forms instead, so none are lost
+// Ideas go to our own server, and 2DI puts them in the inbox of contact@make-ai.no. If it can't take them, they go through Web3Forms instead, so none are lost
 // (the same way as ../betatest-form.html). The key is the one of the bug inbox (it only lets forms send there; it is public by design).
-{const OWN='https://make-ai.no/api/idea',KEY='ce016af4-ceb6-48e1-a037-15af1e7e563d',$=s=>document.querySelector(s),f=$('form'),note=$('.go2 p'),btn=$('.go2 button'),el=f.elements;
+{const OWN='https://make-ai.no/reports/idea',KEY='ce016af4-ceb6-48e1-a037-15af1e7e563d',$=s=>document.querySelector(s),f=$('form'),note=$('.go2 p'),btn=$('.go2 button'),el=f.elements;
 const post=(url,body,ms)=>{const stop=new AbortController(),t=setTimeout(()=>stop.abort(),ms);
 return fetch(url,{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}).then(r=>r.json().then(j=>{if(!r.ok||!j.success)throw new Error(j.message)})).finally(()=>clearTimeout(t))};
 // What is written is shown on the phone
