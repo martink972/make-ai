@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send Us Your Idea – MaKe.ai</title>
+<meta name="description" content="Tell us about the app you want, and we will write back to you.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../make-ai-icon.svg?8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Onest:wght@300;400;500;600;800&display=swap">
+<link rel="stylesheet" href="wip.css?v=2">
+<style>
+.send{position:relative;overflow:hidden;padding:0;min-height:calc(100vh - 76px);display:grid;align-items:center;background:#050f0b}.send::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(5 15 11/.95) 30%,rgb(5 15 11/.8) 52%,transparent 86%)}
+.send .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,6vw,110px);align-items:center;padding-block:clamp(44px,5vw,76px)}
+.send h1{font-weight:300;font-size:clamp(40px,5vw,76px);letter-spacing:-.045em}.send .lead{margin-top:16px;font-size:19px;color:#dcebe3}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px;max-width:640px}form>*{grid-column:1/-1}label.h{grid-column:auto}label{display:grid;gap:8px;font-weight:500;font-size:16px}
+input,textarea{width:100%;font:400 18px/1.45 Onest,system-ui,sans-serif;color:#fff;caret-color:var(--lit);background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.34);border-radius:16px;padding:14px 18px;outline:0;transition:border-color .2s,background .2s}textarea{height:150px;resize:vertical}input:focus,textarea:focus{border-color:var(--lit);background:rgb(255 255 255/.1);box-shadow:0 0 0 1px var(--lit)}::placeholder{color:#a9c0b3;opacity:1}[aria-invalid=true]{border-color:#ffb39a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.go2{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.go2 button{flex:none;min-height:60px;padding:0 42px;border:0;border-radius:30px;background:var(--lit);color:#06210f;font:600 18px Onest,system-ui,sans-serif;cursor:pointer}.go2 button:hover{background:#9dffc0}.go2 button:disabled{opacity:.55;cursor:default}.go2 p{flex:1 1 230px;font-size:15px;line-height:1.45;color:#dcebe3}.small{font-size:14px;line-height:1.5;color:#a9c0b3}
+.ok{max-width:620px}.ok[hidden]{display:none}.ok svg{width:72px;height:72px;padding:18px;border-radius:50%;background:var(--lit);fill:none;stroke:#06210f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:26px}.ok .row{margin-top:30px}.ok:focus{outline:0}
+.pv{--pw:clamp(214px,20vw,290px);position:relative;height:calc(var(--pw)*2.2);perspective:1600px}.pv .phone{cursor:default;transform:rotateX(7deg) rotateY(-17deg) rotateZ(3deg)}
+@media(max-width:940px){.send .w{grid-template-columns:minmax(0,1fr)}.pv{display:none}.send::after{background:rgb(5 15 11/.8)}}
+@media(max-width:560px){label.h{grid-column:1/-1}form{gap:18px;margin-top:26px}.go2 button{width:100%}.go2 p{flex-basis:100%}}
+</style>
+<script>{let m;try{m=localStorage.getItem('wipweb-motion')}catch{}document.documentElement.classList.toggle('still',m?m=='off':matchMedia('(prefers-reduced-motion:reduce)').matches)}</script>
+</head>
+<body>
+<header><div class="w"><a href="./" aria-label="MaKe.ai home"><img src="../make-ai-logo.svg?8" width="1638" height="416" alt="MaKe.ai"></a>
+<nav aria-label="Main"><a href="./#make">What we make</a><a href="./#studio">Studio</a><a href="./#apps">Apps</a><a href="./#games">Games</a><a href="./#how">How we work</a><a href="./#us">About us</a></nav><details class="m"><summary>Menu</summary><div><a href="./#make">What we make</a><a href="./#studio">Studio</a><a href="./#apps">Apps</a><a href="./#games">Games</a><a href="./#how">How we work</a><a href="./#us">About us</a></div></details>
+<a class="b" href="./#start">Start a project</a></div></header>
+<main class="dark">
+<section class="send"><canvas class="sky" aria-hidden="true"></canvas><div class="w"><div><div class="ask"><h1>Send us your idea</h1><p class="lead">A few lines is enough. We’ll write back to you by email.</p>
+<form novalidate><label>Your idea<textarea name="idea" maxlength="4000" placeholder="What should it do, and who is it for?"></textarea></label><label class="h">Your name<input type="text" name="name" autocomplete="name" maxlength="100"></label><label class="h">Your email<input type="email" name="email" autocomplete="email" maxlength="200"></label><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="go2"><button>Send</button><p role="status"></p></div><p class="small">We only use this to answer you. It is sent through our own server, or through the form service Web3Forms if our server can’t take it. <a href="../privacy.html?v=10">Privacy</a></p></form></div>
+<div class="ok" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 7"/></svg><h1>We’ve got your idea</h1><p class="lead">Thank you! We’ll read it and write back to you.</p><div class="row"><a class="b hiw" href="how-it-works.html">See what happens next</a></div></div></div>
+<div class="pv" aria-hidden="true"><div class="phone" data-at="0"><div class="sc yours"><div class="bar"><span>09:41</span><svg viewBox="0 0 50 20"><path d="M0 13h3.5v5H0zM5.5 9.5H9V18H5.5zM11 6h3.5v12H11zM16.5 2H20v16h-3.5z"/><rect x="25.7" y="3.7" width="20.6" height="12.6" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28" y="6" width="13" height="8" rx="2"/><path d="M48 8v4c2-.7 2-3.3 0-4z"/></svg></div><div class="art"><img src="img/app-yours.webp" width="640" height="1404" alt=""></div><h4 class="in">Your idea</h4><div class="sh in"><div class="til"><i style="--t:#2fd873"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg></i><i style="--t:#2fb4d8"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg></i><i style="--t:#8d6bff"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.3 4.3 0 0112 7.5a4.3 4.3 0 018 2C20 15.3 12 20 12 20z"/></svg></i></div><div class="cta">Let’s make it</div></div></div></div></div></div></section>
+</main>
+<footer><div class="w"><img src="../make-ai-logo.svg?8" width="1638" height="416" alt="MaKe.ai"><a href="../about.html">About</a><a href="../privacy.html?v=10">Privacy</a><a href="../bug-report.html">Report a bug</a><div class="social" hidden></div><p>© 2027 MaKe.ai Creative Solutions. This is a test version of our website.</p></div></footer>
+<script src="sky.js?v=1"></script>
+<script>
+// Ideas go to our own server, which emails them to contact@make-ai.no. If it can't take them, they go through Web3Forms instead, so none are lost
+// (the same way as ../betatest-form.html). The key is the one of the bug inbox (it only lets forms send there; it is public by design).
+{const OWN='https://make-ai.no/api/idea',KEY='ce016af4-ceb6-48e1-a037-15af1e7e563d',$=s=>document.querySelector(s),f=$('form'),note=$('.go2 p'),btn=$('.go2 button'),el=f.elements;
+const post=(url,body,ms)=>{const stop=new AbortController(),t=setTimeout(()=>stop.abort(),ms);
+return fetch(url,{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}).then(r=>r.json().then(j=>{if(!r.ok||!j.success)throw new Error(j.message)})).finally(()=>clearTimeout(t))};
+// What is written is shown on the phone
+el.idea.oninput=()=>{const t=el.idea.value.trim();$('.yours h4').textContent=t?(t.length>46?t.slice(0,45).trim()+'…':t):'Your idea'};
+f.addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
+f.onsubmit=async e=>{e.preventDefault();if(btn.disabled)return;const v=n=>el[n].value.trim(),stop=(n,t)=>{note.textContent=t;el[n].setAttribute('aria-invalid','true');el[n].focus()};
+if(!v('idea'))return stop('idea','Please write a few words about your idea.');
+if(!v('name'))return stop('name','Please write your name.');
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return stop('email',v('email')?'That email address doesn’t look right.':'Please write your email address, so we can answer you.');
+btn.disabled=true;note.textContent='Sending …';
+const own={name:v('name'),email:v('email'),idea:v('idea'),botcheck:el.botcheck.checked},body={access_key:KEY,subject:'New app idea – '+own.name,from_name:'MaKe.ai website',botcheck:own.botcheck,name:own.name,email:own.email,replyto:own.email,Idea:own.idea,From:'Website (idea.html)'};
+try{await post(OWN,own,10000).catch(()=>post('https://api.web3forms.com/submit',body,30000));f.reset();note.textContent='';$('.ask').hidden=true;$('.ok').hidden=false;$('.ok').focus();scrollTo(0,0)}
+catch{note.innerHTML='Couldn’t send right now. Try again, or <a>write to contact@make-ai.no</a>.';note.lastElementChild.href='mailto:contact@make-ai.no?subject='+encodeURIComponent('An idea for an app')+'&body='+encodeURIComponent(own.idea.replace(/\r?\n/g,'\r\n'))}
+btn.disabled=false};
+// The northern lights (sky.js) move only for those who have animations on
+const lights=aurora($('.sky')),fly=now=>{lights.step(now);requestAnimationFrame(fly)};if(!document.documentElement.classList.contains('still'))requestAnimationFrame(fly);
+document.querySelectorAll('.m a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false))}
+</script>
+<script src="../social.js?v=3"></script>
+</body></html>
